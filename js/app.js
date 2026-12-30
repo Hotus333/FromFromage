@@ -66,7 +66,8 @@
   function titleView() {
     var saved = load();
     return (
-      '<section class="panel">' +
+      '<section class="panel title-card">' +
+      '<p class="ornament" aria-hidden="true">❀ ✿ ❀</p>' +
       "<h1>FromFromage</h1>" +
       '<p class="lead">Un tour de France tout doux, de cave en cave, pour découvrir les fromages des régions.</p>' +
       "<p>Choisis ton héros, voyage sur la carte, apprends d'où vient chaque fromage, puis réponds à un petit quiz. Surveille ta faim et ta fatigue : manger et se reposer font partie du voyage.</p>" +
@@ -104,7 +105,7 @@
     return (
       '<div class="layout-map">' +
       '<section class="panel">' +
-      "<h2>Carte du tour</h2>" +
+      "<h2>Tour de France des fromages</h2>" +
       '<p class="message">' + state.message + "</p>" +
       ART.franceMap(DATA.REGIONS, state, DATA) +
       "</section>" +

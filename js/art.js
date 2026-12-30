@@ -174,7 +174,7 @@
     var start = map.places.depart;
     return (
       '<svg class="france-map" viewBox="' + map.viewBox + '" role="img" aria-label="Carte de France avec les régions fromagères">' +
-      '<rect width="' + map.width + '" height="' + map.height + '" rx="28" fill="#b9dff2"/>' +
+      '<rect width="' + map.width + '" height="' + map.height + '" rx="28" fill="#d7e6ea"/>' +
       land +
       outlines +
       '<circle cx="' + start.x + '" cy="' + start.y + '" r="6" fill="#fff8ee" stroke="#e36b96" stroke-width="2.4"/>' +
