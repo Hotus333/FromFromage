@@ -84,7 +84,7 @@
         '<button class="hero-card" type="button" data-hero="' + hero.id + '">' +
         ART.heroSvg(hero, 110) +
         "<h3>" + hero.name + "</h3>" +
-        "<p>" + hero.title + " · " + hero.species + "</p>" +
+        "<p>" + hero.title + "</p>" +
         "<p>" + hero.blurb + "</p>" +
         '<span class="trait">' + hero.trait + "</span>" +
         "</button>"

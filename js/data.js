@@ -10,7 +10,7 @@
     {
       id: "lila",
       name: "Lila",
-      species: "souris",
+      look: "lila",
       title: "La gourmande",
       blurb: "Lila adore les pique-niques. Quand elle mange, sa faim remonte davantage.",
       trait: "Les repas rendent plus de faim.",
@@ -20,7 +20,7 @@
     {
       id: "basile",
       name: "Basile",
-      species: "renard",
+      look: "basile",
       title: "Le marcheur",
       blurb: "Basile connaît les chemins. Voyager le fatigue moins que les autres.",
       trait: "Les voyages coûtent moins de fatigue.",
@@ -30,7 +30,7 @@
     {
       id: "noisette",
       name: "Noisette",
-      species: "chouette",
+      look: "noisette",
       title: "La curieuse",
       blurb: "Noisette lit chaque fiche avec soin. Dans une cave, elle se fatigue moins et peut demander un indice.",
       trait: "Les visites de cave fatiguent moins, et un indice aide au quiz.",
@@ -40,7 +40,7 @@
     {
       id: "pepito",
       name: "Pépito",
-      species: "hérisson",
+      look: "pepito",
       title: "Le douillet",
       blurb: "Pépito récupère vite dès qu'il se repose. Une sieste lui rend beaucoup d'énergie.",
       trait: "Le repos rend plus de fatigue.",

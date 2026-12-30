@@ -4,60 +4,61 @@
 
   function heroSvg(hero, size) {
     var s = size || 120;
-    var body = "";
-    if (hero.species === "souris") {
-      body =
-        '<ellipse cx="60" cy="78" rx="28" ry="24" fill="' + hero.color + '"/>' +
-        '<circle cx="38" cy="42" r="16" fill="' + hero.color + '"/>' +
-        '<circle cx="82" cy="42" r="16" fill="' + hero.color + '"/>' +
-        '<circle cx="38" cy="42" r="8" fill="#f7d0de"/>' +
-        '<circle cx="82" cy="42" r="8" fill="#f7d0de"/>' +
-        '<circle cx="60" cy="62" r="22" fill="' + hero.color + '"/>' +
-        '<circle cx="52" cy="60" r="3.2" fill="#3b2a32"/>' +
-        '<circle cx="68" cy="60" r="3.2" fill="#3b2a32"/>' +
-        '<ellipse cx="60" cy="70" rx="4" ry="3" fill="#e36b96"/>' +
-        '<path d="M48 78 Q60 86 72 78" fill="none" stroke="#3b2a32" stroke-width="2" stroke-linecap="round"/>' +
-        '<path d="M86 86 Q108 78 104 98" fill="none" stroke="' + hero.accent + '" stroke-width="4" stroke-linecap="round"/>';
-    } else if (hero.species === "renard") {
-      body =
-        '<ellipse cx="60" cy="82" rx="26" ry="22" fill="' + hero.color + '"/>' +
-        '<path d="M32 58 L42 22 L58 50 Z" fill="' + hero.color + '"/>' +
-        '<path d="M88 58 L78 22 L62 50 Z" fill="' + hero.color + '"/>' +
-        '<path d="M38 50 L44 30 L54 48 Z" fill="#f8d7b0"/>' +
-        '<path d="M82 50 L76 30 L66 48 Z" fill="#f8d7b0"/>' +
-        '<circle cx="60" cy="64" r="24" fill="' + hero.color + '"/>' +
-        '<ellipse cx="60" cy="74" rx="12" ry="9" fill="#fff6ea"/>' +
-        '<circle cx="51" cy="60" r="3.2" fill="#3b2a22"/>' +
-        '<circle cx="69" cy="60" r="3.2" fill="#3b2a22"/>' +
-        '<ellipse cx="60" cy="72" rx="3.5" ry="2.6" fill="#3b2a22"/>' +
-        '<path d="M90 88 Q112 96 96 108" fill="' + hero.accent + '"/>';
-    } else if (hero.species === "chouette") {
-      body =
-        '<ellipse cx="60" cy="78" rx="30" ry="28" fill="' + hero.color + '"/>' +
-        '<path d="M34 48 L46 28 L54 50 Z" fill="' + hero.accent + '"/>' +
-        '<path d="M86 48 L74 28 L66 50 Z" fill="' + hero.accent + '"/>' +
-        '<circle cx="46" cy="62" r="14" fill="#fff8ef"/>' +
-        '<circle cx="74" cy="62" r="14" fill="#fff8ef"/>' +
-        '<circle cx="46" cy="62" r="6" fill="#3b3148"/>' +
-        '<circle cx="74" cy="62" r="6" fill="#3b3148"/>' +
-        '<circle cx="48" cy="60" r="2" fill="#fff"/>' +
-        '<circle cx="76" cy="60" r="2" fill="#fff"/>' +
-        '<path d="M60 70 L54 80 L66 80 Z" fill="#e0a15a"/>' +
-        '<ellipse cx="40" cy="86" rx="8" ry="5" fill="' + hero.accent + '"/>' +
-        '<ellipse cx="80" cy="86" rx="8" ry="5" fill="' + hero.accent + '"/>';
+    var skin = "#f3c7a6";
+    var hair = "#6a3b2a";
+    var shirt = hero.color;
+    var back = "";
+    var front = "";
+
+    if (hero.look === "basile") {
+      skin = "#c9845a";
+      hair = "#2d211c";
+      back = '<path d="M36 58 Q34 32 60 28 Q86 32 84 58 L78 48 Q60 40 42 48 Z" fill="' + hair + '"/>';
+      front =
+        '<path d="M40 50 Q60 36 80 50 Q72 42 60 42 Q48 42 40 50 Z" fill="' + hair + '"/>' +
+        '<rect x="80" y="82" width="16" height="20" rx="4" fill="#8d5a32"/>' +
+        '<path d="M44 90 Q60 100 76 90" fill="none" stroke="#f4d7b0" stroke-width="5" stroke-linecap="round"/>';
+    } else if (hero.look === "noisette") {
+      skin = "#f0d2b6";
+      hair = "#3c2a48";
+      back = '<path d="M32 70 Q28 32 60 26 Q92 32 88 70 L80 52 Q60 40 40 52 Z" fill="' + hair + '"/>';
+      front =
+        '<path d="M38 50 Q60 34 82 50 Q74 42 60 42 Q46 42 38 50 Z" fill="' + hair + '"/>' +
+        '<circle cx="51" cy="61" r="8" fill="none" stroke="#5c4a3a" stroke-width="1.8"/>' +
+        '<circle cx="69" cy="61" r="8" fill="none" stroke="#5c4a3a" stroke-width="1.8"/>' +
+        '<path d="M59 61 H61" stroke="#5c4a3a" stroke-width="1.8"/>' +
+        '<rect x="78" y="86" width="14" height="18" rx="2" fill="#f7efe2" stroke="#c9a27a"/>';
+    } else if (hero.look === "pepito") {
+      skin = "#e7b892";
+      hair = "#8a5632";
+      back =
+        '<circle cx="40" cy="48" r="10" fill="' + hair + '"/>' +
+        '<circle cx="54" cy="36" r="11" fill="' + hair + '"/>' +
+        '<circle cx="70" cy="36" r="11" fill="' + hair + '"/>' +
+        '<circle cx="82" cy="50" r="10" fill="' + hair + '"/>';
+      front = '<path d="M42 90 Q60 102 78 90" fill="none" stroke="#f3d7b4" stroke-width="6" stroke-linecap="round"/>';
     } else {
-      body =
-        '<ellipse cx="62" cy="80" rx="30" ry="24" fill="' + hero.color + '"/>' +
-        '<path d="M34 70 Q28 40 48 36 Q40 58 46 72" fill="' + hero.accent + '"/>' +
-        '<path d="M50 62 Q46 34 62 30 Q56 52 60 66" fill="' + hero.accent + '"/>' +
-        '<path d="M66 60 Q70 32 86 36 Q74 54 78 68" fill="' + hero.accent + '"/>' +
-        '<path d="M80 66 Q92 42 100 52 Q90 64 90 76" fill="' + hero.accent + '"/>' +
-        '<circle cx="48" cy="74" r="18" fill="#f3e0c8"/>' +
-        '<circle cx="42" cy="72" r="3" fill="#3b2a22"/>' +
-        '<circle cx="54" cy="72" r="3" fill="#3b2a22"/>' +
-        '<ellipse cx="48" cy="80" rx="3.2" ry="2.4" fill="#c47a62"/>' +
-        '<path d="M40 86 Q48 92 56 86" fill="none" stroke="#3b2a22" stroke-width="2" stroke-linecap="round"/>';
+      back =
+        '<path d="M32 68 Q28 30 60 24 Q92 30 88 68 L80 46 Q60 36 40 46 Z" fill="' + hair + '"/>' +
+        '<path d="M34 68 Q24 96 40 108" fill="none" stroke="' + hair + '" stroke-width="8" stroke-linecap="round"/>' +
+        '<path d="M86 68 Q96 96 80 108" fill="none" stroke="' + hair + '" stroke-width="8" stroke-linecap="round"/>';
+      front =
+        '<path d="M40 50 Q60 34 80 50 Q70 42 60 42 Q50 42 40 50 Z" fill="' + hair + '"/>' +
+        '<circle cx="80" cy="40" r="6" fill="' + hero.accent + '"/>';
     }
+
+    var body =
+      back +
+      '<ellipse cx="60" cy="104" rx="28" ry="16" fill="' + shirt + '"/>' +
+      '<rect x="52" y="78" width="16" height="14" rx="6" fill="' + skin + '"/>' +
+      '<circle cx="60" cy="60" r="22" fill="' + skin + '"/>' +
+      front +
+      '<circle cx="52" cy="61" r="2.6" fill="#3b2a28"/>' +
+      '<circle cx="68" cy="61" r="2.6" fill="#3b2a28"/>' +
+      '<circle cx="46" cy="69" r="3.2" fill="#efb0a4" opacity="0.8"/>' +
+      '<circle cx="74" cy="69" r="3.2" fill="#efb0a4" opacity="0.8"/>' +
+      '<path d="M52 73 Q60 79 68 73" fill="none" stroke="#b56862" stroke-width="2" stroke-linecap="round"/>';
+
     return (
       '<svg class="hero-art" viewBox="0 0 120 120" width="' + s + '" height="' + s + '" aria-hidden="true">' +
       '<circle cx="60" cy="64" r="52" fill="#fff8ee"/>' +

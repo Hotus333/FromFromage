@@ -20,7 +20,7 @@ Sur GitHub Pages, le jeu est prévu pour l'adresse du dépôt, sous le chemin `/
 
 ## Ce que l'on peut faire
 
-- Choisir Lila, Basile, Noisette ou Pépito. Chaque héros a un talent utile.
+- Choisir Lila, Basile, Noisette ou Pépito, quatre héros humains. Chacun a un talent utile.
 - Voyager sur une carte de France aux contours réels, vers huit caves. Les zones coloriées suivent les départements des territoires visités.
 - Lire la fiche d'un fromage : lait, pâte, affinage, origine, anecdote.
 - Répondre à un quiz. Une erreur permet simplement de réessayer.
