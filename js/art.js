@@ -110,6 +110,34 @@
   }
 
   function franceMap(regions, state, data) {
+    var map = root.FROMAGE_MAP;
+    var areaByDept = {};
+    var colors = {
+      normandie: "#f6d58a",
+      touraine: "#f3c1d4",
+      brie: "#f7e3a1",
+      vosges: "#c9ddb0",
+      jura: "#f0c48a",
+      savoie: "#b9d7ef",
+      aveyron: "#e7c6a4",
+      corse: "#f2d0a8"
+    };
+    Object.keys(map.areas).forEach(function (areaId) {
+      map.areas[areaId].forEach(function (code) {
+        areaByDept[code] = areaId;
+      });
+    });
+
+    var land = map.departments.map(function (dept) {
+      var areaId = areaByDept[dept.code];
+      var fill = areaId ? colors[areaId] : "#d7ebc8";
+      return '<path d="' + dept.d + '" fill="' + fill + '" stroke="#6f9a62" stroke-width="0.7"/>';
+    }).join("");
+
+    var outlines = map.regions.map(function (region) {
+      return '<path d="' + region.d + '" fill="none" stroke="#4f7d48" stroke-width="1.6"/>';
+    }).join("");
+
     var pins = regions.map(function (region) {
       var cheese = data.cheeseByRegion(region.id);
       var done = state && state.discovered.indexOf(cheese.id) !== -1;
@@ -122,9 +150,9 @@
       var anchor = region.labelAnchor || "middle";
       return (
         '<g class="pin" data-region="' + region.id + '" tabindex="0" role="button" aria-label="' + region.name + '">' +
-        '<circle cx="' + region.x + '" cy="' + region.y + '" r="22" fill="transparent"/>' +
-        '<circle cx="' + region.x + '" cy="' + region.y + '" r="15" fill="' + fill + '" stroke="' + stroke + '" stroke-width="3"/>' +
-        '<circle cx="' + region.x + '" cy="' + region.y + '" r="5.5" fill="' + (done ? "#fff8ee" : "#e7a23a") + '"/>' +
+        '<circle cx="' + region.x + '" cy="' + region.y + '" r="16" fill="transparent"/>' +
+        '<circle cx="' + region.x + '" cy="' + region.y + '" r="9" fill="' + fill + '" stroke="' + stroke + '" stroke-width="2.4"/>' +
+        '<circle cx="' + region.x + '" cy="' + region.y + '" r="3.4" fill="' + (done ? "#fff8ee" : "#e7a23a") + '"/>' +
         '<text x="' + lx + '" y="' + ly + '" text-anchor="' + anchor + '" class="pin-label">' + label + "</text>" +
         "</g>"
       );
@@ -135,7 +163,7 @@
       var place = state.locationId === data.START.id ? data.START : data.regionById(state.locationId);
       if (place) {
         heroMark =
-          '<g class="hero-mark" transform="translate(' + (place.x - 10) + " " + (place.y - 34) + ')">' +
+          '<g class="hero-mark" transform="translate(' + (place.x + 8) + " " + (place.y - 22) + ')">' +
           '<circle cx="10" cy="10" r="9" fill="#e36b96"/>' +
           '<circle cx="7" cy="9" r="1.4" fill="#fff"/>' +
           '<circle cx="13" cy="9" r="1.4" fill="#fff"/>' +
@@ -143,19 +171,14 @@
       }
     }
 
+    var start = map.places.depart;
     return (
-      '<svg class="france-map" viewBox="0 0 420 520" role="img" aria-label="Carte illustrée de la France fromagère">' +
-      '<rect width="420" height="520" rx="28" fill="#b9dff2"/>' +
-      '<ellipse cx="78" cy="70" rx="42" ry="16" fill="#d7f0fb" opacity="0.85"/>' +
-      '<ellipse cx="340" cy="54" rx="36" ry="13" fill="#d7f0fb" opacity="0.75"/>' +
-      '<path d="M118 78 C150 58, 196 52, 236 62 C268 52, 292 70, 300 96 C322 100, 338 118, 334 142 C348 158, 344 184, 328 198 C340 220, 334 250, 316 266 C322 292, 304 318, 278 328 C262 352, 232 372, 200 368 C168 376, 140 356, 128 330 C104 322, 90 296, 96 270 C78 252, 82 220, 100 204 C86 184, 92 156, 112 142 C96 124, 100 96, 118 78 Z" fill="#8fca7a" stroke="#5e9a52" stroke-width="4"/>' +
-      '<path d="M112 142 C78 128, 62 150, 84 168 C96 176, 112 168, 118 156 Z" fill="#8fca7a" stroke="#5e9a52" stroke-width="3"/>' +
-      '<path d="M150 78 C158 58, 176 56, 182 76" fill="#8fca7a" stroke="#5e9a52" stroke-width="3"/>' +
-      '<path d="M248 300 L270 268 L292 300 Z" fill="#d5e8c4"/>' +
-      '<path d="M268 318 L292 282 L314 318 Z" fill="#c5dcb4"/>' +
-      '<ellipse cx="352" cy="448" rx="26" ry="38" fill="#8fca7a" stroke="#5e9a52" stroke-width="3"/>' +
-      '<circle cx="214" cy="248" r="8" fill="#fff8ee" stroke="#e36b96" stroke-width="3"/>' +
-      '<text x="236" y="252" text-anchor="start" class="pin-label">Départ</text>' +
+      '<svg class="france-map" viewBox="' + map.viewBox + '" role="img" aria-label="Carte de France avec les régions fromagères">' +
+      '<rect width="' + map.width + '" height="' + map.height + '" rx="28" fill="#b9dff2"/>' +
+      land +
+      outlines +
+      '<circle cx="' + start.x + '" cy="' + start.y + '" r="6" fill="#fff8ee" stroke="#e36b96" stroke-width="2.4"/>' +
+      '<text x="' + (start.x + 10) + '" y="' + (start.y + 16) + '" text-anchor="start" class="pin-label">Départ</text>' +
       pins +
       heroMark +
       "</svg>"

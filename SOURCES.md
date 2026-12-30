@@ -60,6 +60,13 @@ Consultation : 30 décembre 2026.
   - Fabrication à partir du petit-lait, fiadone, races corses.
 - La fiche INAO https://www.inao.gouv.fr/produit/brocciu-16325 n'a pas pu être relue jusqu'au bout pendant la préparation. Les dates de reconnaissance n'ont donc pas été mises dans le jeu, car les pages consultées ne donnaient pas la même année.
 
+## Carte
+
+- Contours des départements et des régions : IGN, Admin Express COG, édition 2018, simplifiés par le projet france-geojson (https://github.com/gregoiredavid/france-geojson).
+- Licence : Licence Ouverte / Open Licence Etalab.
+- Les tracés ont été projetés et simplifiés pour le jeu. Ils restent dans `js/map-shapes.js`. Le jeu ne télécharge aucune carte pendant la partie.
+- Les zones coloriées regroupent les départements correspondant aux territoires du jeu : Normandie ; Indre-et-Loire pour la Touraine ; Seine-et-Marne pour la Brie ; Bas-Rhin, Haut-Rhin et Vosges pour le massif vosgien ; Doubs et Jura pour le massif du Jura ; Savoie et Haute-Savoie ; Aveyron pour Roquefort ; Corse-du-Sud et Haute-Corse.
+
 ## Ce qui n'est pas affirmé
 
 - Aucun logo officiel d'appellation n'est reproduit.

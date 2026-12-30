@@ -55,11 +55,11 @@
       name: "Normandie",
       mapLabel: "Normandie",
       cellar: "Cave du bocage",
-      x: 148,
-      y: 150,
-      labelDx: -8,
-      labelDy: 32,
-      labelAnchor: "middle",
+      x: 235.2,
+      y: 195.7,
+      labelDx: -12,
+      labelDy: 20,
+      labelAnchor: "end",
       landscape: "prairies et pommiers"
     },
     {
@@ -67,10 +67,10 @@
       name: "Touraine",
       mapLabel: "Touraine",
       cellar: "Cave des bords de Loire",
-      x: 168,
-      y: 236,
-      labelDx: -36,
-      labelDy: 6,
+      x: 256.0,
+      y: 298.9,
+      labelDx: -12,
+      labelDy: 18,
       labelAnchor: "end",
       landscape: "bords de Loire"
     },
@@ -79,9 +79,11 @@
       name: "Brie",
       mapLabel: "Brie",
       cellar: "Cave de la Brie",
-      x: 214,
-      y: 128,
-      labelDy: -20,
+      x: 346.0,
+      y: 191.6,
+      labelDx: 12,
+      labelDy: -8,
+      labelAnchor: "start",
       landscape: "plateaux et villages"
     },
     {
@@ -89,10 +91,10 @@
       name: "Massif vosgien",
       mapLabel: "Vosges",
       cellar: "Cave des Vosges",
-      x: 300,
-      y: 150,
-      labelDx: 22,
-      labelDy: 5,
+      x: 515.6,
+      y: 245.0,
+      labelDx: 14,
+      labelDy: 4,
       labelAnchor: "start",
       landscape: "forêts et sources"
     },
@@ -101,10 +103,10 @@
       name: "Massif du Jura",
       mapLabel: "Jura",
       cellar: "Cave des fruitières",
-      x: 292,
-      y: 220,
-      labelDx: 22,
-      labelDy: 5,
+      x: 458.7,
+      y: 314.5,
+      labelDx: 14,
+      labelDy: 4,
       labelAnchor: "start",
       landscape: "plateaux et prairies"
     },
@@ -113,10 +115,10 @@
       name: "Savoie",
       mapLabel: "Savoie",
       cellar: "Cave des alpages",
-      x: 292,
-      y: 286,
-      labelDx: 22,
-      labelDy: 5,
+      x: 483.4,
+      y: 370.2,
+      labelDx: 14,
+      labelDy: 4,
       labelAnchor: "start",
       landscape: "montagnes et alpages"
     },
@@ -125,9 +127,9 @@
       name: "Roquefort-sur-Soulzon",
       mapLabel: "Roquefort",
       cellar: "Cave des fleurines",
-      x: 196,
-      y: 328,
-      labelDy: 32,
+      x: 350.3,
+      y: 480.3,
+      labelDy: 22,
       landscape: "causses et éboulis"
     },
     {
@@ -135,9 +137,9 @@
       name: "Corse",
       mapLabel: "Corse",
       cellar: "Cave de l'île",
-      x: 352,
-      y: 448,
-      labelDy: 52,
+      x: 591.7,
+      y: 586.4,
+      labelDy: 24,
       landscape: "maquis et montagnes"
     }
   ];
@@ -409,7 +411,7 @@
     }
   ];
 
-  var START = { id: "depart", name: "Le pré du départ", x: 214, y: 248 };
+  var START = { id: "depart", name: "Le pré du départ", x: 324.9, y: 328.4 };
 
   var DATA = {
     HEROES: HEROES,

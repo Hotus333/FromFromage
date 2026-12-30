@@ -189,9 +189,12 @@ p { margin: 0 0 10px; line-height: 1.45; }
 }
 
 .pin-label {
-  font-size: 11px;
+  font-size: 13px;
   fill: #3d2c29;
   font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  paint-order: stroke;
+  stroke: #fffdf8;
+  stroke-width: 3px;
 }
 
 .pin { cursor: pointer; }
@@ -264,7 +267,7 @@ p { margin: 0 0 10px; line-height: 1.45; }
   .app { padding-left: 8px; padding-right: 8px; }
   .gauge { grid-template-columns: 64px 1fr 36px; }
   h1 { font-size: 1.45rem; }
-  .pin-label { font-size: 10px; }
+  .pin-label { font-size: 15px; }
 }
 
 @media (min-width: 800px) {
