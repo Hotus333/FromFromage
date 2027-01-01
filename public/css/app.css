@@ -5,8 +5,8 @@
   --paper: #f3ead7;
   --panel: #fff8ec;
   --accent: #6b3f2a;
-  --marker: #8b3a2a;
-  --sea: #d7e6ef;
+  --marker: #fff6e4;
+  --sea: #7eafc2;
 }
 
 * {
@@ -87,21 +87,24 @@ main {
 .marker {
   position: absolute;
   transform: translate(-50%, -50%);
-  border: 0;
+  border: 1.5px solid #8b3a2a;
   background: var(--marker);
-  color: #fff8ec;
+  color: #5a2e22;
   font: inherit;
-  font-size: 0.58rem;
+  font-size: 0.56rem;
   line-height: 1.1;
   padding: 3px 5px;
   border-radius: 999px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.22);
   max-width: 78px;
   text-align: center;
 }
 
 .marker:focus-visible,
-.back:focus-visible {
+.back:focus-visible,
+.ghost:focus-visible,
+.cheese-chip:focus-visible,
+.journal-card:focus-visible {
   outline: 2px solid #1d4e89;
   outline-offset: 2px;
 }
@@ -117,7 +120,8 @@ main {
   display: none !important;
 }
 
-.back {
+.back,
+.ghost {
   border: 0;
   background: transparent;
   color: var(--accent);
@@ -126,23 +130,132 @@ main {
   margin-bottom: 8px;
 }
 
-#village-name {
+.ghost {
+  border: 1px solid #c4a882;
+  background: #fff6e4;
+  border-radius: 999px;
+  padding: 6px 12px;
+  margin: 0;
+}
+
+.row-actions {
+  margin-top: 10px;
+}
+
+#village-name,
+#cheese-name,
+#journal-screen h1 {
   margin: 0 0 8px;
   font-size: 1.4rem;
 }
 
-#village-canvas-wrap {
+#village-canvas-wrap,
+#cheese-canvas-wrap {
   width: 100%;
-  height: min(62dvh, 520px);
+  height: min(58dvh, 500px);
   border-radius: 12px;
   overflow: hidden;
   background: #c9d7b8;
 }
 
-#village-canvas {
+#cheese-canvas-wrap {
+  background: #f3ead7;
+  height: min(62dvh, 520px);
+}
+
+#village-canvas,
+#cheese-canvas {
   display: block;
   width: 100%;
   height: 100%;
+}
+
+.place-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.place-legend .dot {
+  display: inline-block;
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 50%;
+  margin-right: 4px;
+  vertical-align: -1px;
+}
+
+.dot.arrival { background: #c2a06a; }
+.dot.market { background: #c44536; }
+.dot.gite { background: #8b3a2a; }
+.dot.producers { background: #d9c4a0; border: 1px solid #8b5a3a; }
+
+.cheese-row {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  margin-top: 10px;
+  padding-bottom: 4px;
+}
+
+.cheese-chip,
+.journal-card {
+  border: 1px solid #e0d0b4;
+  background: #fffaf0;
+  border-radius: 12px;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+}
+
+.cheese-chip {
+  min-width: 92px;
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.cheese-chip svg,
+.journal-card svg,
+.cheese-thumb {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+  background: #f3ead7;
+  border-radius: 10px;
+}
+
+.cheese-chip span,
+.journal-card strong {
+  font-size: 0.72rem;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.journal-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.journal-card {
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.journal-card small {
+  color: var(--muted);
+  font-size: 0.72rem;
 }
 
 @media (orientation: landscape) and (max-height: 500px) {

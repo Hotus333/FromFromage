@@ -1,15 +1,27 @@
-const CACHE = "fromfromage-shell-v3";
+const CACHE = "fromfromage-shell-v7";
 const SHELL = [
   "/",
   "/index.html",
   "/css/app.css",
   "/js/app.js",
   "/js/village.js",
+  "/js/cheese.js",
+  "/js/assets.js",
+  "/js/regions.js",
   "/manifest.webmanifest",
   "/assets/france-map.svg",
   "/assets/icon-192.png",
   "/assets/icon-512.png",
   "/vendor/three.module.js",
+  "/vendor/addons/loaders/GLTFLoader.js",
+  "/vendor/addons/utils/BufferGeometryUtils.js",
+  "/models/village.glb",
+  "/models/villages/berry.glb",
+  "/models/board.glb",
+  "/models/cheeses/parcel.glb",
+  "/models/cheeses/truncated-pyramid.glb",
+  "/models/cheeses/tall-pyramid.glb",
+  "/models/cheeses/small-cylinder.glb",
   "/data/cheeses.json",
 ];
 
