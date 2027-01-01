@@ -1,5 +1,5 @@
 import { startVillage, stopVillage } from "./village.js";
-import { cheeseThumbSvg, startCheeseViewer, stopCheeseViewer } from "./cheese.js";
+import { cheeseThumbImg, startCheeseViewer, stopCheeseViewer } from "./cheese.js";
 
 const mapScreen = document.getElementById("map-screen");
 const villageScreen = document.getElementById("village-screen");
@@ -64,7 +64,10 @@ function renderTastingRow(territory) {
     const button = document.createElement("button");
     button.type = "button";
     button.className = "cheese-chip";
-    button.innerHTML = `${cheeseThumbSvg(cheese)}<span>${cheese.name}</span>`;
+    button.append(cheeseThumbImg(cheese));
+    const label = document.createElement("span");
+    label.textContent = cheese.name;
+    button.append(label);
     button.addEventListener("click", () => openCheese(cheese, "village"));
     tastingEl.append(button);
   }
@@ -78,6 +81,7 @@ function showVillage(territory) {
   villageName.textContent = territory.name;
   renderTastingRow(territory);
   startVillage(villageCanvas, {
+    territoryId: territory.id,
     cheeses: tastingCheeses(territory),
     onCheeseClick: (cheese) => openCheese(cheese, "village"),
   });
@@ -99,7 +103,12 @@ function renderJournal() {
     button.className = "journal-card";
     const milk =
       cheese.fieldStatus?.milk === "verified" && cheese.milk ? ` · ${cheese.milk}` : "";
-    button.innerHTML = `${cheeseThumbSvg(cheese)}<strong>${cheese.name}</strong><small>${cheese.sign}${milk}</small>`;
+    button.append(cheeseThumbImg(cheese));
+    const title = document.createElement("strong");
+    title.textContent = cheese.name;
+    const meta = document.createElement("small");
+    meta.textContent = `${cheese.sign}${milk}`;
+    button.append(title, meta);
     button.addEventListener("click", () => openCheese(cheese, "journal"));
     journalGrid.append(button);
   }

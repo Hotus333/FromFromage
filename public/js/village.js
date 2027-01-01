@@ -1,6 +1,7 @@
 import * as THREE from "/vendor/three.module.js";
 import { cloneScene, loadGltf } from "./assets.js";
 import { createCheeseMesh } from "./cheese.js";
+import { regionLook, villageModelUrl } from "./regions.js";
 
 let renderer;
 let scene;
@@ -44,14 +45,14 @@ async function placeCheeses(cheeses, token) {
   cheeseTargets = [];
   const shown = cheeses.slice(0, 4);
   const meshes = await Promise.all(
-    shown.map((cheese) => createCheeseMesh(cheese, { cut: true, scale: 1.05 })),
+    shown.map((cheese) => createCheeseMesh(cheese, { cut: true, scale: 0.52 })),
   );
   if (token !== loadToken || !scene) return;
   meshes.forEach((mesh, index) => {
     const cheese = shown[index];
     const angle = (index / Math.max(shown.length, 1)) * Math.PI * 1.2 - 0.6;
-    const radius = shown.length === 1 ? 0 : 0.48;
-    mesh.position.set(Math.sin(angle) * radius, 0.53, 0.45 + Math.cos(angle) * radius * 0.45);
+    const radius = shown.length === 1 ? 0 : 0.38;
+    mesh.position.set(Math.sin(angle) * radius, 0.53, 0.45 + Math.cos(angle) * radius * 0.28);
     mesh.userData.cheese = cheese;
     scene.add(mesh);
     cheeseTargets.push(mesh);
@@ -63,6 +64,10 @@ export function startVillage(canvas, options = {}) {
   const token = ++loadToken;
   onCheeseClick = options.onCheeseClick || null;
   const cheeses = options.cheeses || [];
+  const territoryId = options.territoryId || "berry";
+  const look = regionLook(territoryId);
+  const wrap = canvas.parentElement;
+  if (wrap) wrap.style.background = look.wrap;
   try {
     renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: false });
   } catch {
@@ -70,17 +75,21 @@ export function startVillage(canvas, options = {}) {
     return;
   }
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
   scene = new THREE.Scene();
-  scene.background = new THREE.Color(0xb9d4e6);
-  scene.fog = new THREE.Fog(0xb9d4e6, 12, 26);
+  scene.background = new THREE.Color(look.sky);
+  scene.fog = new THREE.Fog(look.fog, 11, 26);
   camera = new THREE.PerspectiveCamera(46, 1, 0.1, 60);
-  camera.position.set(0.15, 4.8, 7.8);
-  camera.lookAt(0, 0.55, 0.35);
+  camera.position.set(0.12, 3.55, 7.15);
+  camera.lookAt(0, 0.85, 0.15);
 
-  scene.add(new THREE.HemisphereLight(0xfff4dc, 0x6d7a55, 1.15));
-  const sun = new THREE.DirectionalLight(0xfff1d0, 1.05);
+  scene.add(new THREE.HemisphereLight(look.hemiSky, look.hemiGround, 1.18));
+  const sun = new THREE.DirectionalLight(look.sun, 1.12);
   sun.position.set(4, 8, 3);
   scene.add(sun);
+  const fill = new THREE.DirectionalLight(0xfff6ea, 0.28);
+  fill.position.set(-3, 4, 2);
+  scene.add(fill);
 
   raycaster = new THREE.Raycaster();
   pointer = new THREE.Vector2();
@@ -103,7 +112,7 @@ export function startVillage(canvas, options = {}) {
   tick();
   window.addEventListener("resize", resize);
 
-  loadGltf("/models/village.glb")
+  loadGltf(villageModelUrl(territoryId))
     .then(async (gltf) => {
       if (token !== loadToken || !scene) return;
       const village = cloneScene(gltf.scene);

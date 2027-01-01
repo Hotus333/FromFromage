@@ -223,9 +223,13 @@ main {
 }
 
 .cheese-chip svg,
-.journal-card svg {
-  width: 56px;
-  height: 56px;
+.journal-card svg,
+.cheese-thumb {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+  background: #f3ead7;
+  border-radius: 10px;
 }
 
 .cheese-chip span,

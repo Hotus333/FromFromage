@@ -1,4 +1,4 @@
-const CACHE = "fromfromage-shell-v5";
+const CACHE = "fromfromage-shell-v7";
 const SHELL = [
   "/",
   "/index.html",
@@ -7,6 +7,7 @@ const SHELL = [
   "/js/village.js",
   "/js/cheese.js",
   "/js/assets.js",
+  "/js/regions.js",
   "/manifest.webmanifest",
   "/assets/france-map.svg",
   "/assets/icon-192.png",
@@ -15,6 +16,7 @@ const SHELL = [
   "/vendor/addons/loaders/GLTFLoader.js",
   "/vendor/addons/utils/BufferGeometryUtils.js",
   "/models/village.glb",
+  "/models/villages/berry.glb",
   "/models/board.glb",
   "/models/cheeses/parcel.glb",
   "/models/cheeses/truncated-pyramid.glb",
