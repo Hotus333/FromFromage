@@ -1,10 +1,11 @@
-const CACHE = "fromfromage-shell-v3";
+const CACHE = "fromfromage-shell-v4";
 const SHELL = [
   "/",
   "/index.html",
   "/css/app.css",
   "/js/app.js",
   "/js/village.js",
+  "/js/cheese.js",
   "/manifest.webmanifest",
   "/assets/france-map.svg",
   "/assets/icon-192.png",

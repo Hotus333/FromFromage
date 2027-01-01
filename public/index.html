@@ -27,11 +27,14 @@
             <img
               id="france-map"
               src="/assets/france-map.svg"
-              alt="Carte de France des territoires fromagers"
+              alt="Carte illustrée de France des territoires fromagers"
               width="800"
               height="900"
             />
             <div id="territory-markers" class="markers" aria-label="Territoires fromagers"></div>
+          </div>
+          <div class="row-actions">
+            <button type="button" id="open-journal-map" class="ghost">Carnet</button>
           </div>
           <p class="catalog-status" id="catalog-status">Chargement du catalogue…</p>
         </section>
@@ -39,9 +42,35 @@
         <section id="village-screen" class="screen hidden" hidden>
           <button type="button" id="back-to-map" class="back">Retour à la carte</button>
           <h1 id="village-name">Village</h1>
-          <p class="lead">Village encore vide. L’arrivée, le marché, le gîte et les producteurs viendront plus tard.</p>
+          <p class="lead">Arrivée, marché, gîte et producteurs. Touchez un fromage pour l’agrandir.</p>
           <div id="village-canvas-wrap">
             <canvas id="village-canvas" aria-label="Village en trois dimensions"></canvas>
+          </div>
+          <ul class="place-legend" aria-label="Lieux du village">
+            <li><span class="dot arrival"></span>Arrivée</li>
+            <li><span class="dot market"></span>Marché</li>
+            <li><span class="dot gite"></span>Gîte</li>
+            <li><span class="dot producers"></span>Producteurs</li>
+          </ul>
+          <div id="tasting-cheeses" class="cheese-row" aria-label="Fromages à la table de dégustation"></div>
+          <div class="row-actions">
+            <button type="button" id="open-journal-village" class="ghost">Carnet du territoire</button>
+          </div>
+        </section>
+
+        <section id="journal-screen" class="screen hidden" hidden>
+          <button type="button" id="back-from-journal" class="back">Retour</button>
+          <h1>Carnet</h1>
+          <p class="lead" id="journal-lead">Collection des fromages.</p>
+          <div id="journal-grid" class="journal-grid"></div>
+        </section>
+
+        <section id="cheese-screen" class="screen hidden" hidden>
+          <button type="button" id="back-from-cheese" class="back">Retour</button>
+          <h1 id="cheese-name">Fromage</h1>
+          <p class="lead" id="cheese-meta"></p>
+          <div id="cheese-canvas-wrap">
+            <canvas id="cheese-canvas" aria-label="Fromage en trois dimensions"></canvas>
           </div>
         </section>
       </main>
