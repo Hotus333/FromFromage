@@ -6,7 +6,7 @@ Statut : brouillon de travail, 1er janvier 2027. Le périmètre est la France en
 
 FromFromage est une simulation de voyage gourmand. Le joueur parcourt la France, région par région, rencontre des producteurs, déguste, et remplit un carnet. Chaque région se termine par un plateau. La France est réussie quand tous les plateaux régionaux ont été servis.
 
-Une phrase : une PWA mobile, hébergée par un serveur Node.js, où l’on voyage sur une carte de France puis dans un diorama Three.js de la région choisie, et où l’on apprend, en amateur, à déguster les fromages AOP et IGP avant de servir le plateau de chaque région.
+Une phrase : une PWA mobile, dont les fichiers sont livrés par un serveur Node.js, où l’on voyage sur une carte de France puis dans le village Three.js du territoire choisi, et où l’on apprend, en amateur, à déguster les fromages AOP et IGP avant de servir le plateau de chaque région.
 
 ## 2. Décidé
 
@@ -19,15 +19,31 @@ Une phrase : une PWA mobile, hébergée par un serveur Node.js, où l’on voyag
 
 ### Boucle
 
-Ouvrir la carte de France, choisir une région, explorer un lieu, rencontrer un producteur, déguster, débloquer la découverte, continuer le voyage.
+Ouvrir la carte de France, choisir un territoire, explorer son village, rencontrer un producteur, déguster, débloquer la découverte, continuer le voyage.
 
 Une session de référence dure 10 à 20 minutes.
 
 ### Vie autour du voyage
 
-Un carnet suit les jours et les saisons. Météo, hébergement et fatigue légère existent. Certains fromages ne se fabriquent qu’à certaines saisons, comme le Mont d’Or. Il n’y a pas de game over.
+Un carnet suit les jours et les saisons. Météo, hébergement et une jauge d’énergie existent. Certains fromages ne se fabriquent qu’à certaines saisons, comme le Mont d’Or. Il n’y a pas de game over.
 
 La cave garde les fromages déjà fabriqués. La saison décide de ce qui est mis en fabrication.
+
+### Énergie
+
+On parle d’une jauge d’énergie.
+
+L’énergie repart à 100 % chaque matin seulement si le joueur a passé la nuit dans un gîte.
+
+Au gîte, il y a toujours deux choix : la sieste ou la nuit complète. La sieste recharge 30 % et n’avance pas le jour. La nuit complète avance le jour et remet l’énergie à 100 % le lendemain matin.
+
+Un trajet vers un territoire voisin sur la carte coûte 20 % d’énergie. Un trajet long vers un territoire éloigné coûte 40 %. Un trajet long par mauvais temps coûte 60 %. Un raccourci coûte autant que le trajet qu’il remplace.
+
+Il n’y a pas de limite de trois trajets dans la journée.
+
+Un trajet ne peut pas commencer s’il ferait descendre l’énergie à 5 % ou moins. À 5 % restants ou moins, aucun trajet n’est possible, y compris vers un voisin. Le joueur doit aller au gîte.
+
+Dans le village, la dégustation et les autres actions qui ne sont pas des trajets restent possibles jusqu’à ce que le joueur doive aller au gîte.
 
 ### Dégustation
 
@@ -37,7 +53,11 @@ Un fromage nommé compte pour une découverte. Les stades d’affinage sont des 
 
 ### Carte
 
-Le joueur voit d’abord la carte de France. Il choisit une région, puis entre dans le diorama 3D de cette région. On ne marche pas dans un monde continu.
+Le joueur voit d’abord la carte de France. La carte de France reste le hub. Il choisit un territoire, puis entre dans le village 3D de ce territoire. On ne marche pas dans un monde continu.
+
+Chaque territoire est un village qui regroupe l’arrivée, le marché, le gîte et les producteurs.
+
+Les raccourcis depuis le carnet ou une bannière n’ouvrent que les territoires et les gîtes déjà visités. Un territoire jamais ouvert se choisit sur la carte de France.
 
 Les régions de jeu sont des territoires fromagers. Ce ne sont pas les régions administratives.
 
@@ -49,7 +69,27 @@ Chaque région a son plateau. Le plateau s’ouvre quand chaque fromage AOP ou I
 
 ### Sauvegarde
 
-La partie est solo. Le carnet reste sur le téléphone. Pas de compte.
+La partie est solo. Pas de compte. Le carnet reste sur le téléphone. Changer de téléphone recommence le carnet. Pas d’export.
+
+Après l’installation, le jeu se joue sans réseau. Une mise à jour du catalogue s’applique au prochain chargement avec réseau. Le carnet local est conservé.
+
+### Serveur et téléphone
+
+Le serveur Node livre seulement les fichiers du jeu. Il n’intervient pas pendant la partie.
+
+Le téléphone télécharge d’un coup le catalogue complet des 58 fromages.
+
+Le téléphone applique les saisons et les règles des plateaux.
+
+### Règles et affichage
+
+Les règles de jeu restent séparées de l’affichage.
+
+Node sert à tester les règles, pas à jouer pendant une session.
+
+Les règles qui peuvent tourner sans écran : carnet, saisons, énergie, trajets, plateaux.
+
+Le rendu 3D, la carte affichée et les boutons restent sur le téléphone.
 
 ### Catalogue
 
@@ -77,10 +117,12 @@ Hors jeu : la gestion de boutique, le multijoueur, un compte, le paiement, les f
 ### Écran et rendu
 
 - Téléphone, portrait, PWA installable depuis le navigateur.
-- Carte de France, puis diorama régional.
+- Cible : un téléphone milieu de gamme. On accepte que certains téléphones soient moins fluides.
+- La carte de France reste une image 2D. Le village est la scène 3D.
 - Paysage et personnages stylisés. Fromage beaucoup plus détaillé : silhouette, croûte, pâte.
+- Le fromage détaillé apparaît à la dégustation, et plus petit dans la collection du carnet. Un clic l’agrandit, et il tourne sur lui-même.
 - Three.js pour le rendu.
-- JavaScript. Le serveur d’hébergement est en Node.js.
+- JavaScript. Le serveur d’hébergement est en Node.js. Il livre les fichiers du jeu.
 
 ### Rôle de Qwen
 
@@ -103,29 +145,25 @@ Deux fromages qui se ressemblent doivent se distinguer sans texte quand leur for
 
 ## 4. Hypothèses à confirmer
 
-1. La carte de France est le hub. Chaque territoire a un lieu d’arrivée, un marché et un gîte.
-2. La fatigue ferme les trajets longs jusqu’au lendemain. Le gîte remet la fatigue à zéro.
-3. Le serveur Node livre la PWA et le catalogue. Le téléphone fait le rendu, le carnet, les saisons et les règles des plateaux.
-4. Les règles de jeu sont en JavaScript sans dépendance au navigateur, pour pouvoir les lancer sous Node.
-5. Cible d’affichage : stable sur un téléphone milieu de gamme, une seule scène Three.js chargée à la fois.
+Les hypothèses précédentes sont tranchées et figurent dans la section 2.
 
 ## 5. Architecture prévue
 
-- `server/` : serveur Node qui sert la PWA et le catalogue.
-- `public/` : page portrait, manifeste PWA, carte de France, dioramas Three.js.
+- `server/` : serveur Node qui livre les fichiers du jeu et le catalogue. Il n’intervient pas pendant la partie.
+- `public/` : page portrait, manifeste PWA, carte de France en image 2D, village Three.js.
 - `data/cheeses.json` : les 58 fromages, les régions, les lieux, le calendrier.
-- `src/rules/` : carnet, saisons, fatigue, plateaux. Modules sans DOM.
+- `src/rules/` : carnet, saisons, énergie, trajets, plateaux. Modules sans DOM, testables sous Node.
 
-Le premier livrable de code, après validation de ce PRD : le serveur Node sert une page portrait, la carte de France, un diorama régional encore vide, et le JSON du catalogue.
+Le premier livrable de code, après validation de ce PRD : le serveur Node livre une page portrait, la carte de France, un village encore vide, et le JSON du catalogue.
 
 ## 6. Réussite
 
 - Une partie permet d’ouvrir une région, de déguster, et de servir son plateau, sans fiche lue avant la dégustation.
 - Le catalogue jouable contient les 46 AOP et les 12 IGP, chacun rattaché à une région.
 - Un amateur reconnaît un fromage à sa silhouette avant de lire son nom.
-- La PWA s’installe et se joue en portrait.
-- Le serveur Node sert le jeu tel quel.
+- La PWA s’installe et se joue en portrait, y compris sans réseau après l’installation.
+- Le serveur Node livre les fichiers du jeu. Il n’intervient pas pendant la partie.
 
 ## 7. À trancher ensemble
 
-Le périmètre France, le catalogue AOP et IGP, la carte en deux temps, les territoires fromagers, la liste des 19 territoires et la règle des plateaux sont tranchés. Restent les hypothèses de la section 4.
+Le périmètre France, le catalogue AOP et IGP, la carte en deux temps, les territoires fromagers, la liste des 19 territoires, la règle des plateaux, le hub et le village, la jauge d’énergie, le rôle du serveur et du téléphone, la séparation des règles et de l’affichage, et la cible d’affichage sont tranchés.
