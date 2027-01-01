@@ -1,4 +1,5 @@
 import * as THREE from "/vendor/three.module.js";
+import { cloneScene, loadGltf } from "./assets.js";
 
 const PASTE = {
   chevre: 0xfffdf8,
@@ -63,229 +64,46 @@ function rindLook(cheese, kind) {
   return { color: 0xe8d3a0, roughness: 0.75 };
 }
 
-function mat(color, roughness = 0.8) {
-  return new THREE.MeshStandardMaterial({
-    color,
-    roughness,
-    metalness: 0.02,
+function cheeseModelUrl(kind) {
+  if (kind === "unspecified") return "/models/cheeses/parcel.glb";
+  return `/models/cheeses/${kind}.glb`;
+}
+
+function tintCheese(root, cheese, kind) {
+  if (kind === "unspecified") return;
+  const rind = rindLook(cheese, kind);
+  const paste = pasteColor(cheese);
+  root.traverse((obj) => {
+    if (!obj.isMesh || !obj.material) return;
+    const materials = Array.isArray(obj.material) ? obj.material : [obj.material];
+    for (const material of materials) {
+      const name = (material.name || "").toLowerCase();
+      if (name.includes("paste") || name.includes("hole")) {
+        material.color.setHex(paste);
+      } else if (name.includes("rind") || name.includes("ash")) {
+        material.color.setHex(rind.color);
+        material.roughness = rind.roughness;
+      }
+    }
   });
 }
 
-function addCutSlice(group, cheese, kind, rind) {
-  const paste = mat(pasteColor(cheese), 0.55);
-  const rindMat = mat(rind.color, rind.roughness);
-  const slice = new THREE.Group();
-  if (kind === "truncated-pyramid" || kind === "tall-pyramid") {
-    const h = kind === "tall-pyramid" ? 0.72 : 0.42;
-    const top = kind === "tall-pyramid" ? 0.03 : 0.1;
-    const bottom = 0.26;
-    const shape = new THREE.Shape();
-    shape.moveTo(-bottom, 0);
-    shape.lineTo(bottom, 0);
-    shape.lineTo(top, h);
-    shape.lineTo(-top, h);
-    shape.closePath();
-    const geo = new THREE.ExtrudeGeometry(shape, { depth: 0.1, bevelEnabled: false });
-    const mesh = new THREE.Mesh(geo, paste);
-    const rindEdge = new THREE.Mesh(new THREE.BoxGeometry(0.035, h * 0.92, 0.11), rindMat);
-    rindEdge.position.set(bottom * 0.72, h * 0.46, 0.05);
-    rindEdge.rotation.z = kind === "tall-pyramid" ? -0.28 : -0.38;
-    slice.add(mesh, rindEdge);
-  } else if (kind === "unspecified") {
-    return;
-  } else {
-    const r = kind === "small-cylinder" || kind === "palet" ? 0.18 : 0.28;
-    const h = kind === "tall-cylinder" ? 0.38 : kind === "small-cylinder" || kind === "palet" ? 0.12 : 0.18;
-    const geo = new THREE.CylinderGeometry(r, r, h, 20, 1, false, 0, Math.PI / 2.4);
-    const mesh = new THREE.Mesh(geo, [paste, rindMat, rindMat]);
-    mesh.position.y = h / 2;
-    slice.add(mesh);
-    const face = new THREE.Mesh(new THREE.CircleGeometry(r * 0.98, 18, 0, Math.PI / 2.4), paste);
-    face.rotation.x = -Math.PI / 2;
-    face.position.y = h + 0.001;
-    slice.add(face);
-  }
-  slice.position.set(0.4, 0, 0.28);
-  slice.rotation.y = -0.15;
-  slice.scale.setScalar(1.05);
-  group.add(slice);
+function hideCut(root) {
+  root.traverse((obj) => {
+    if (obj.name && obj.name.includes("slice")) obj.visible = false;
+  });
 }
 
-function heartGeometry() {
-  const shape = new THREE.Shape();
-  shape.moveTo(0, 0.18);
-  shape.bezierCurveTo(0, 0.18, -0.02, 0.32, -0.18, 0.32);
-  shape.bezierCurveTo(-0.38, 0.32, -0.38, 0.08, -0.38, 0.08);
-  shape.bezierCurveTo(-0.38, -0.08, -0.18, -0.22, 0, -0.36);
-  shape.bezierCurveTo(0.18, -0.22, 0.38, -0.08, 0.38, 0.08);
-  shape.bezierCurveTo(0.38, 0.08, 0.38, 0.32, 0.18, 0.32);
-  shape.bezierCurveTo(0.02, 0.32, 0, 0.18, 0, 0.18);
-  const geo = new THREE.ExtrudeGeometry(shape, { depth: 0.16, bevelEnabled: true, bevelSize: 0.02, bevelThickness: 0.02, bevelSegments: 2 });
-  geo.rotateX(-Math.PI / 2);
-  geo.center();
-  return geo;
-}
-
-function clothParcel() {
-  const group = new THREE.Group();
-  const cloth = new THREE.Mesh(
-    new THREE.SphereGeometry(0.28, 16, 12),
-    mat(0xe7d7b8, 0.92),
-  );
-  cloth.scale.set(1.15, 0.72, 1);
-  cloth.position.y = 0.2;
-  const knot = new THREE.Mesh(new THREE.SphereGeometry(0.06, 10, 8), mat(0xc4a882, 0.8));
-  knot.position.set(0.02, 0.38, 0.02);
-  const tie = new THREE.Mesh(new THREE.TorusGeometry(0.12, 0.018, 8, 16), mat(0x8b5a3a, 0.7));
-  tie.rotation.x = Math.PI / 2;
-  tie.position.y = 0.28;
-  group.add(cloth, knot, tie);
-  return group;
-}
-
-export function createCheeseMesh(cheese, { cut = true, scale = 1 } = {}) {
+export async function createCheeseMesh(cheese, { cut = true, scale = 1 } = {}) {
   const group = new THREE.Group();
   const kind = shapeKind(cheese);
   group.userData.cheeseId = cheese.id;
   group.userData.kind = kind;
-
-  if (kind === "unspecified") {
-    group.add(clothParcel());
-    group.scale.setScalar(scale);
-    return group;
-  }
-
-  const rind = rindLook(cheese, kind);
-  const rindMat = mat(rind.color, rind.roughness);
-
-  if (kind === "truncated-pyramid") {
-    const geo = new THREE.CylinderGeometry(0.13, 0.34, 0.46, 4);
-    geo.rotateY(Math.PI / 4);
-    const mesh = new THREE.Mesh(geo, rindMat);
-    mesh.position.y = 0.23;
-    group.add(mesh);
-  } else if (kind === "tall-pyramid") {
-    const geo = new THREE.CylinderGeometry(0.035, 0.28, 0.78, 4);
-    geo.rotateY(Math.PI / 4);
-    const mesh = new THREE.Mesh(geo, rindMat);
-    mesh.position.y = 0.39;
-    group.add(mesh);
-  } else if (kind === "small-cylinder") {
-    const mesh = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.16, 0.11, 22), rindMat);
-    mesh.position.y = 0.055;
-    const dome = new THREE.Mesh(new THREE.SphereGeometry(0.15, 16, 10, 0, Math.PI * 2, 0, Math.PI / 2), rindMat);
-    dome.scale.y = 0.28;
-    dome.position.y = 0.11;
-    group.add(mesh, dome);
-  } else if (kind === "heart") {
-    const mesh = new THREE.Mesh(heartGeometry(), rindMat);
-    mesh.position.y = 0.1;
-    group.add(mesh);
-  } else if (kind === "square") {
-    const mesh = new THREE.Mesh(new THREE.BoxGeometry(0.52, 0.16, 0.52), rindMat);
-    mesh.position.y = 0.08;
-    group.add(mesh);
-  } else if (kind === "strapped-cylinder") {
-    const mesh = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.3, 0.2, 24), rindMat);
-    mesh.position.y = 0.1;
-    group.add(mesh);
-    for (let i = 0; i < 5; i += 1) {
-      const strap = new THREE.Mesh(new THREE.TorusGeometry(0.305, 0.018, 6, 20), mat(0x6b4a2a, 0.7));
-      strap.rotation.x = Math.PI / 2;
-      strap.position.y = 0.04 + i * 0.03;
-      group.add(strap);
-    }
-  } else if (kind === "langres") {
-    const mesh = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.26, 0.28, 24), rindMat);
-    mesh.position.y = 0.14;
-    const well = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.12, 0.06, 18), mat(0xb56a38, 0.65));
-    well.position.y = 0.27;
-    group.add(mesh, well);
-  } else if (kind === "barrel") {
-    const mesh = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 0.34, 20), rindMat);
-    mesh.scale.set(1.08, 1, 1.08);
-    mesh.position.y = 0.17;
-    group.add(mesh);
-  } else if (kind === "truncated-cone" || kind === "straw-cone" || kind === "cornet") {
-    const top = kind === "cornet" ? 0.08 : 0.14;
-    const bottom = kind === "cornet" ? 0.22 : 0.24;
-    const h = kind === "straw-cone" ? 0.42 : 0.28;
-    const mesh = new THREE.Mesh(new THREE.CylinderGeometry(top, bottom, h, 22), rindMat);
-    mesh.position.y = h / 2;
-    group.add(mesh);
-    if (kind === "straw-cone") {
-      const straw = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, h + 0.16, 8), mat(0xd8c27a, 0.7));
-      straw.position.y = h / 2;
-      group.add(straw);
-    }
-  } else if (kind === "banon") {
-    const mesh = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 0.12, 20), mat(0x6f8a45, 0.85));
-    mesh.position.y = 0.06;
-    const leafA = new THREE.Mesh(new THREE.CircleGeometry(0.26, 10), mat(0x5d7a38, 0.9));
-    leafA.rotation.x = -Math.PI / 2;
-    leafA.position.y = 0.125;
-    const raffia = new THREE.Mesh(new THREE.TorusGeometry(0.2, 0.012, 6, 18), mat(0xc4a15a, 0.7));
-    raffia.rotation.x = Math.PI / 2;
-    raffia.position.y = 0.08;
-    group.add(mesh, leafA, raffia);
-  } else if (kind === "mont-dor") {
-    const box = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.34, 0.08, 24), mat(0xc4a06a, 0.7));
-    box.position.y = 0.04;
-    const cheese = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.28, 0.12, 24), rindMat);
-    cheese.position.y = 0.12;
-    const band = new THREE.Mesh(new THREE.TorusGeometry(0.285, 0.02, 6, 22), mat(0xb08958, 0.65));
-    band.rotation.x = Math.PI / 2;
-    band.position.y = 0.12;
-    group.add(box, cheese, band);
-  } else if (kind === "morbier") {
-    const mesh = new THREE.Mesh(new THREE.CylinderGeometry(0.4, 0.4, 0.16, 28), rindMat);
-    mesh.position.y = 0.08;
-    const stripe = new THREE.Mesh(new THREE.CylinderGeometry(0.405, 0.405, 0.025, 28), mat(0x2a2420, 0.8));
-    stripe.position.y = 0.08;
-    group.add(mesh, stripe);
-  } else if (kind === "concave-wheel") {
-    const points = [
-      new THREE.Vector2(0.0, 0.0),
-      new THREE.Vector2(0.4, 0.02),
-      new THREE.Vector2(0.42, 0.08),
-      new THREE.Vector2(0.36, 0.16),
-      new THREE.Vector2(0.4, 0.22),
-      new THREE.Vector2(0.0, 0.22),
-    ];
-    const mesh = new THREE.Mesh(new THREE.LatheGeometry(points, 28), rindMat);
-    group.add(mesh);
-  } else if (kind === "wheel" || kind === "holed-wheel") {
-    const r = kind === "holed-wheel" ? 0.46 : 0.42;
-    const mesh = new THREE.Mesh(new THREE.CylinderGeometry(r, r, 0.16, 28), rindMat);
-    mesh.position.y = 0.08;
-    group.add(mesh);
-    if (kind === "holed-wheel") {
-      const holeMat = mat(pasteColor(cheese), 0.5);
-      for (const [x, z] of [[0.12, 0.08], [-0.1, 0.14], [0.05, -0.16], [-0.18, -0.04]]) {
-        const hole = new THREE.Mesh(new THREE.SphereGeometry(0.035, 8, 6), holeMat);
-        hole.position.set(x, 0.16, z);
-        group.add(hole);
-      }
-    }
-  } else if (kind === "palet") {
-    const mesh = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.18, 0.07, 22), rindMat);
-    mesh.position.y = 0.035;
-    group.add(mesh);
-  } else if (kind === "tall-cylinder") {
-    const mesh = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.2, 0.4, 24), rindMat);
-    mesh.position.y = 0.2;
-    group.add(mesh);
-  } else if (kind === "large-flat-cylinder") {
-    const mesh = new THREE.Mesh(new THREE.CylinderGeometry(0.48, 0.48, 0.1, 28), rindMat);
-    mesh.position.y = 0.05;
-    group.add(mesh);
-  } else {
-    const mesh = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.3, 0.16, 24), rindMat);
-    mesh.position.y = 0.08;
-    group.add(mesh);
-  }
-
-  if (cut) addCutSlice(group, cheese, kind, rind);
+  const gltf = await loadGltf(cheeseModelUrl(kind));
+  const model = cloneScene(gltf.scene);
+  tintCheese(model, cheese, kind);
+  if (!cut) hideCut(model);
+  group.add(model);
   group.scale.setScalar(scale);
   return group;
 }
@@ -356,19 +174,25 @@ export function startCheeseViewer(canvas, cheese) {
   const sun = new THREE.DirectionalLight(0xfff1d0, 0.85);
   sun.position.set(2, 3, 2);
   scene.add(sun);
-  const board = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.85, 0.85, 0.05, 28),
-    mat(0xc4a06a, 0.75),
-  );
-  board.position.y = -0.02;
-  scene.add(board);
   const kind = shapeKind(cheese);
   const viewScale = kind === "small-cylinder" || kind === "palet" ? 1.55 : 1.15;
-  const cheeseMesh = createCheeseMesh(cheese, { cut: true, scale: viewScale });
+  const cheeseMesh = new THREE.Group();
   scene.add(cheeseMesh);
 
   const state = { renderer, scene, camera, cheeseMesh, running: true, frame: 0, resize: null };
   viewer = state;
+
+  Promise.all([loadGltf("/models/board.glb"), createCheeseMesh(cheese, { cut: true, scale: viewScale })])
+    .then(([boardGltf, model]) => {
+      if (viewer !== state) return;
+      const board = cloneScene(boardGltf.scene);
+      board.position.y = -0.02;
+      scene.add(board);
+      cheeseMesh.add(model);
+    })
+    .catch(() => {
+      canvas.parentElement?.setAttribute("data-assets", "indisponibles");
+    });
 
   state.resize = () => {
     const wrap = canvas.parentElement;
