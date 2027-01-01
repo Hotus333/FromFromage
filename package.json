@@ -1,0 +1,13 @@
+{
+  "name": "fromfromage",
+  "private": true,
+  "type": "module",
+  "description": "FromFromage — PWA de voyage fromager, fichiers livrés par un serveur Node.",
+  "scripts": {
+    "start": "node server/index.js",
+    "test": "node --test test/catalog.test.js"
+  },
+  "dependencies": {
+    "three": "0.170.0"
+  }
+}
