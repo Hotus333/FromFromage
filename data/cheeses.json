@@ -1,0 +1,2129 @@
+{
+  "version": 1,
+  "language": "fr",
+  "counts": {
+    "cheeses": 58,
+    "aop": 46,
+    "igp": 12,
+    "territories": 19
+  },
+  "sources": {
+    "namesSignsTerritories": "cheese-territories.md on main, confirmed 1 January 2027",
+    "register": "Référentiel SIQO INAO, data.gouv.fr, extraction 2025-12-31 (resource 76e54568-9786-4e15-8e48-dc3b8f44011d)",
+    "productPages": "Fiches produit https://www.inao.gouv.fr/produit/… fetched 1 January 2027",
+    "specifications": "Cahiers des charges used only when the product page omitted a field: Munster, Mont d’Or, Brousse du Rove",
+    "emptyFieldsPolicy": "tastingPlace and pairing left null for every cheese: not verified as catalog facts. milk, silhouette and season filled only when an official INAO page or cahier stated them; otherwise null.",
+    "excluded": "Mothais sur feuille stays outside the catalog of 58. Catalog Gruyère is the French IGP."
+  },
+  "territories": [
+    {
+      "id": "normandie",
+      "name": "Normandie",
+      "map": {
+        "x": 34.33,
+        "y": 23.02
+      },
+      "cheeseIds": [
+        "camembert-de-normandie",
+        "livarot",
+        "pont-l-eveque",
+        "neufchatel"
+      ]
+    },
+    {
+      "id": "thierache",
+      "name": "Thiérache",
+      "map": {
+        "x": 60.34,
+        "y": 14.5
+      },
+      "cheeseIds": [
+        "maroilles"
+      ]
+    },
+    {
+      "id": "brie",
+      "name": "Brie",
+      "map": {
+        "x": 55.95,
+        "y": 25.86
+      },
+      "cheeseIds": [
+        "brie-de-meaux",
+        "brie-de-melun",
+        "chaource"
+      ]
+    },
+    {
+      "id": "bourgogne",
+      "name": "Bourgogne",
+      "map": {
+        "x": 64.73,
+        "y": 40.06
+      },
+      "cheeseIds": [
+        "epoisses",
+        "langres",
+        "soumaintrain",
+        "brillat-savarin",
+        "charolais",
+        "maconnais"
+      ]
+    },
+    {
+      "id": "vosges",
+      "name": "Vosges",
+      "map": {
+        "x": 79.14,
+        "y": 31.54
+      },
+      "cheeseIds": [
+        "munster"
+      ]
+    },
+    {
+      "id": "jura",
+      "name": "Jura",
+      "map": {
+        "x": 73.5,
+        "y": 44.79
+      },
+      "cheeseIds": [
+        "comte",
+        "morbier",
+        "mont-d-or",
+        "bleu-de-gex",
+        "cancoillotte",
+        "emmental-francais-est-central",
+        "gruyere"
+      ]
+    },
+    {
+      "id": "savoie",
+      "name": "Savoie",
+      "map": {
+        "x": 79.2,
+        "y": 57.4
+      },
+      "cheeseIds": [
+        "abondance",
+        "beaufort",
+        "reblochon",
+        "tome-des-bauges",
+        "chevrotin",
+        "emmental-de-savoie",
+        "raclette-de-savoie",
+        "tomme-de-savoie"
+      ]
+    },
+    {
+      "id": "dauphine",
+      "name": "Dauphiné",
+      "map": {
+        "x": 70.37,
+        "y": 60.89
+      },
+      "cheeseIds": [
+        "saint-marcellin",
+        "bleu-du-vercors-sassenage",
+        "picodon"
+      ]
+    },
+    {
+      "id": "lyonnais",
+      "name": "Lyonnais",
+      "map": {
+        "x": 63.0,
+        "y": 52.2
+      },
+      "cheeseIds": [
+        "rigotte-de-condrieu",
+        "fourme-de-montbrison"
+      ]
+    },
+    {
+      "id": "auvergne",
+      "name": "Auvergne",
+      "map": {
+        "x": 51.6,
+        "y": 57.6
+      },
+      "cheeseIds": [
+        "cantal",
+        "salers",
+        "saint-nectaire",
+        "bleu-d-auvergne",
+        "fourme-d-ambert"
+      ]
+    },
+    {
+      "id": "aubrac",
+      "name": "Aubrac",
+      "map": {
+        "x": 47.8,
+        "y": 64.8
+      },
+      "cheeseIds": [
+        "laguiole",
+        "tome-fraiche-de-l-aubrac"
+      ]
+    },
+    {
+      "id": "causses",
+      "name": "Causses",
+      "map": {
+        "x": 47.6,
+        "y": 69.8
+      },
+      "cheeseIds": [
+        "roquefort",
+        "bleu-des-causses",
+        "perail",
+        "rocamadour"
+      ]
+    },
+    {
+      "id": "cevennes",
+      "name": "Cévennes",
+      "map": {
+        "x": 60.4,
+        "y": 72.8
+      },
+      "cheeseIds": [
+        "pelardon"
+      ]
+    },
+    {
+      "id": "pyrenees",
+      "name": "Pyrénées",
+      "map": {
+        "x": 34.02,
+        "y": 79.82
+      },
+      "cheeseIds": [
+        "ossau-iraty",
+        "tomme-des-pyrenees"
+      ]
+    },
+    {
+      "id": "provence",
+      "name": "Provence",
+      "map": {
+        "x": 75.4,
+        "y": 75.2
+      },
+      "cheeseIds": [
+        "banon",
+        "brousse-du-rove"
+      ]
+    },
+    {
+      "id": "corse",
+      "name": "Corse",
+      "map": {
+        "x": 92.93,
+        "y": 88.34
+      },
+      "cheeseIds": [
+        "brocciu"
+      ]
+    },
+    {
+      "id": "berry",
+      "name": "Berry",
+      "map": {
+        "x": 52.4,
+        "y": 43.8
+      },
+      "cheeseIds": [
+        "crottin-de-chavignol",
+        "valencay",
+        "pouligny-saint-pierre",
+        "selles-sur-cher"
+      ]
+    },
+    {
+      "id": "touraine",
+      "name": "Touraine",
+      "map": {
+        "x": 38.6,
+        "y": 38.4
+      },
+      "cheeseIds": [
+        "sainte-maure-de-touraine"
+      ]
+    },
+    {
+      "id": "poitou",
+      "name": "Poitou",
+      "map": {
+        "x": 37.15,
+        "y": 47.63
+      },
+      "cheeseIds": [
+        "chabichou-du-poitou"
+      ]
+    }
+  ],
+  "cheeses": [
+    {
+      "id": "camembert-de-normandie",
+      "name": "Camembert de Normandie",
+      "sign": "AOP",
+      "territory": "Normandie",
+      "territoryId": "normandie",
+      "milk": "vache",
+      "tastingPlace": null,
+      "silhouette": "cylindre plat d’environ 11 cm de diamètre",
+      "season": null,
+      "pairing": null,
+      "sources": {
+        "nameSignTerritory": "cheese-territories.md",
+        "milk": "https://www.inao.gouv.fr/produit/camembert-de-normandie-21884",
+        "silhouette": "https://www.inao.gouv.fr/produit/camembert-de-normandie-21884"
+      },
+      "pendingFields": [
+        "tastingPlace",
+        "season",
+        "pairing"
+      ],
+      "fieldStatus": {
+        "name": "verified",
+        "sign": "verified",
+        "territory": "verified",
+        "milk": "verified",
+        "tastingPlace": "empty",
+        "silhouette": "verified",
+        "season": "empty",
+        "pairing": "empty"
+      }
+    },
+    {
+      "id": "livarot",
+      "name": "Livarot",
+      "sign": "AOP",
+      "territory": "Normandie",
+      "territoryId": "normandie",
+      "milk": "vache",
+      "tastingPlace": null,
+      "silhouette": "ceinturé de lanières",
+      "season": null,
+      "pairing": null,
+      "sources": {
+        "nameSignTerritory": "cheese-territories.md",
+        "milk": "https://www.inao.gouv.fr/produit/livarot-4593",
+        "silhouette": "https://www.inao.gouv.fr/produit/livarot-4593"
+      },
+      "pendingFields": [
+        "tastingPlace",
+        "season",
+        "pairing"
+      ],
+      "fieldStatus": {
+        "name": "verified",
+        "sign": "verified",
+        "territory": "verified",
+        "milk": "verified",
+        "tastingPlace": "empty",
+        "silhouette": "verified",
+        "season": "empty",
+        "pairing": "empty"
+      }
+    },
+    {
+      "id": "pont-l-eveque",
+      "name": "Pont-l’Évêque",
+      "sign": "AOP",
+      "territory": "Normandie",
+      "territoryId": "normandie",
+      "milk": "vache",
+      "tastingPlace": null,
+      "silhouette": "forme carrée ou rectangulaire",
+      "season": null,
+      "pairing": null,
+      "sources": {
+        "nameSignTerritory": "cheese-territories.md",
+        "milk": "https://www.inao.gouv.fr/produit/pont-leveque-13477",
+        "silhouette": "https://www.inao.gouv.fr/produit/pont-leveque-13477"
+      },
+      "pendingFields": [
+        "tastingPlace",
+        "season",
+        "pairing"
+      ],
+      "fieldStatus": {
+        "name": "verified",
+        "sign": "verified",
+        "territory": "verified",
+        "milk": "verified",
+        "tastingPlace": "empty",
+        "silhouette": "verified",
+        "season": "empty",
+        "pairing": "empty"
+      }
+    },
+    {
+      "id": "neufchatel",
+      "name": "Neufchâtel",
+      "sign": "AOP",
+      "territory": "Normandie",
+      "territoryId": "normandie",
+      "milk": "vache",
+      "tastingPlace": null,
+      "silhouette": "six formes ; la plus connue est le cœur",
+      "season": null,
+      "pairing": null,
+      "sources": {
+        "nameSignTerritory": "cheese-territories.md",
+        "milk": "https://www.inao.gouv.fr/produit/neufchatel-13169",
+        "silhouette": "https://www.inao.gouv.fr/produit/neufchatel-13169"
+      },
+      "pendingFields": [
+        "tastingPlace",
+        "season",
+        "pairing"
+      ],
+      "fieldStatus": {
+        "name": "verified",
+        "sign": "verified",
+        "territory": "verified",
+        "milk": "verified",
+        "tastingPlace": "empty",
+        "silhouette": "verified",
+        "season": "empty",
+        "pairing": "empty"
+      }
+    },
+    {
+      "id": "maroilles",
+      "name": "Maroilles",
+      "sign": "AOP",
+      "territory": "Thiérache",
+      "territoryId": "thierache",
+      "milk": "vache",
+      "tastingPlace": null,
+      "silhouette": "forme carrée",
+      "season": null,
+      "pairing": null,
+      "sources": {
+        "nameSignTerritory": "cheese-territories.md",
+        "milk": "https://www.inao.gouv.fr/produit/maroilles-ou-marolles-13200",
+        "silhouette": "https://www.inao.gouv.fr/produit/maroilles-ou-marolles-13200"
+      },
+      "pendingFields": [
+        "tastingPlace",
+        "season",
+        "pairing"
+      ],
+      "fieldStatus": {
+        "name": "verified",
+        "sign": "verified",
+        "territory": "verified",
+        "milk": "verified",
+        "tastingPlace": "empty",
+        "silhouette": "verified",
+        "season": "empty",
+        "pairing": "empty"
+      }
+    },
+    {
+      "id": "brie-de-meaux",
+      "name": "Brie de Meaux",
+      "sign": "AOP",
+      "territory": "Brie",
+      "territoryId": "brie",
+      "milk": "vache",
+      "tastingPlace": null,
+      "silhouette": "grand cylindre plat de 36 à 37 cm",
+      "season": null,
+      "pairing": null,
+      "sources": {
+        "nameSignTerritory": "cheese-territories.md",
+        "milk": "https://www.inao.gouv.fr/produit/brie-de-meaux-16167",
+        "silhouette": "https://www.inao.gouv.fr/produit/brie-de-meaux-16167"
+      },
+      "pendingFields": [
+        "tastingPlace",
+        "season",
+        "pairing"
+      ],
+      "fieldStatus": {
+        "name": "verified",
+        "sign": "verified",
+        "territory": "verified",
+        "milk": "verified",
+        "tastingPlace": "empty",
+        "silhouette": "verified",
+        "season": "empty",
+        "pairing": "empty"
+      }
+    },
+    {
+      "id": "brie-de-melun",
+      "name": "Brie de Melun",
+      "sign": "AOP",
+      "territory": "Brie",
+      "territoryId": "brie",
+      "milk": "vache",
+      "tastingPlace": null,
+      "silhouette": "cylindre plat de 27 à 28 cm",
+      "season": null,
+      "pairing": null,
+      "sources": {
+        "nameSignTerritory": "cheese-territories.md",
+        "milk": "https://www.inao.gouv.fr/produit/brie-de-melun-16351",
+        "silhouette": "https://www.inao.gouv.fr/produit/brie-de-melun-16351"
+      },
+      "pendingFields": [
+        "tastingPlace",
+        "season",
+        "pairing"
+      ],
+      "fieldStatus": {
+        "name": "verified",
+        "sign": "verified",
+        "territory": "verified",
+        "milk": "verified",
+        "tastingPlace": "empty",
+        "silhouette": "verified",
+        "season": "empty",
+        "pairing": "empty"
+      }
+    },
+    {
+      "id": "chaource",
+      "name": "Chaource",
+      "sign": "AOP",
+      "territory": "Brie",
+      "territoryId": "brie",
+      "milk": "vache",
+      "tastingPlace": null,
+      "silhouette": "haut cylindre",
+      "season": null,
+      "pairing": null,
+      "sources": {
+        "nameSignTerritory": "cheese-territories.md",
+        "milk": "https://www.inao.gouv.fr/produit/chaource-22317",
+        "silhouette": "https://www.inao.gouv.fr/produit/chaource-22317"
+      },
+      "pendingFields": [
+        "tastingPlace",
+        "season",
+        "pairing"
+      ],
+      "fieldStatus": {
+        "name": "verified",
+        "sign": "verified",
+        "territory": "verified",
+        "milk": "verified",
+        "tastingPlace": "empty",
+        "silhouette": "verified",
+        "season": "empty",
+        "pairing": "empty"
+      }
+    },
+    {
+      "id": "epoisses",
+      "name": "Époisses",
+      "sign": "AOP",
+      "territory": "Bourgogne",
+      "territoryId": "bourgogne",
+      "milk": "vache",
+      "tastingPlace": null,
+      "silhouette": "cylindre à faces planes et parallèles",
+      "season": null,
+      "pairing": null,
+      "sources": {
+        "nameSignTerritory": "cheese-territories.md",
+        "milk": "https://www.inao.gouv.fr/produit/epoisses-7148",
+        "silhouette": "https://www.inao.gouv.fr/produit/epoisses-7148"
+      },
+      "pendingFields": [
+        "tastingPlace",
+        "season",
+        "pairing"
+      ],
+      "fieldStatus": {
+        "name": "verified",
+        "sign": "verified",
+        "territory": "verified",
+        "milk": "verified",
+        "tastingPlace": "empty",
+        "silhouette": "verified",
+        "season": "empty",
+        "pairing": "empty"
+      }
+    },
+    {
+      "id": "langres",
+      "name": "Langres",
+      "sign": "AOP",
+      "territory": "Bourgogne",
+      "territoryId": "bourgogne",
+      "milk": "vache",
+      "tastingPlace": null,
+      "silhouette": "cylindre à légèrement conique, cavité supérieure (fontaine)",
+      "season": null,
+      "pairing": null,
+      "sources": {
+        "nameSignTerritory": "cheese-territories.md",
+        "milk": "https://www.inao.gouv.fr/produit/langres-4202",
+        "silhouette": "https://www.inao.gouv.fr/produit/langres-4202"
+      },
+      "pendingFields": [
+        "tastingPlace",
+        "season",
+        "pairing"
+      ],
+      "fieldStatus": {
+        "name": "verified",
+        "sign": "verified",
+        "territory": "verified",
+        "milk": "verified",
+        "tastingPlace": "empty",
+        "silhouette": "verified",
+        "season": "empty",
+        "pairing": "empty"
+      }
+    },
+    {
+      "id": "soumaintrain",
+      "name": "Soumaintrain",
+      "sign": "IGP",
+      "territory": "Bourgogne",
+      "territoryId": "bourgogne",
+      "milk": "vache",
+      "tastingPlace": null,
+      "silhouette": "cylindre plat de 90 à 130 mm de diamètre",
+      "season": null,
+      "pairing": null,
+      "sources": {
+        "nameSignTerritory": "cheese-territories.md",
+        "milk": "https://www.inao.gouv.fr/produit/soumaintrain-12991",
+        "silhouette": "https://www.inao.gouv.fr/produit/soumaintrain-12991"
+      },
+      "pendingFields": [
+        "tastingPlace",
+        "season",
+        "pairing"
+      ],
+      "fieldStatus": {
+        "name": "verified",
+        "sign": "verified",
+        "territory": "verified",
+        "milk": "verified",
+        "tastingPlace": "empty",
+        "silhouette": "verified",
+        "season": "empty",
+        "pairing": "empty"
+      }
+    },
+    {
+      "id": "brillat-savarin",
+      "name": "Brillat-Savarin",
+      "sign": "IGP",
+      "territory": "Bourgogne",
+      "territoryId": "bourgogne",
+      "milk": "vache",
+      "tastingPlace": null,
+      "silhouette": null,
+      "season": null,
+      "pairing": null,
+      "sources": {
+        "nameSignTerritory": "cheese-territories.md",
+        "milk": "https://www.inao.gouv.fr/produit/brillat-savarin-23084"
+      },
+      "pendingFields": [
+        "tastingPlace",
+        "silhouette",
+        "season",
+        "pairing"
+      ],
+      "fieldStatus": {
+        "name": "verified",
+        "sign": "verified",
+        "territory": "verified",
+        "milk": "verified",
+        "tastingPlace": "empty",
+        "silhouette": "empty",
+        "season": "empty",
+        "pairing": "empty"
+      }
+    },
+    {
+      "id": "charolais",
+      "name": "Charolais",
+      "sign": "AOP",
+      "territory": "Bourgogne",
+      "territoryId": "bourgogne",
+      "milk": "chèvre",
+      "tastingPlace": null,
+      "silhouette": "tonnelet, cylindre vertical légèrement bombé",
+      "season": null,
+      "pairing": null,
+      "sources": {
+        "nameSignTerritory": "cheese-territories.md",
+        "milk": "https://www.inao.gouv.fr/produit/charolais-13191",
+        "silhouette": "https://www.inao.gouv.fr/produit/charolais-13191"
+      },
+      "pendingFields": [
+        "tastingPlace",
+        "season",
+        "pairing"
+      ],
+      "fieldStatus": {
+        "name": "verified",
+        "sign": "verified",
+        "territory": "verified",
+        "milk": "verified",
+        "tastingPlace": "empty",
+        "silhouette": "verified",
+        "season": "empty",
+        "pairing": "empty"
+      }
+    },
+    {
+      "id": "maconnais",
+      "name": "Mâconnais",
+      "sign": "AOP",
+      "territory": "Bourgogne",
+      "territoryId": "bourgogne",
+      "milk": "chèvre",
+      "tastingPlace": null,
+      "silhouette": "forme tronconique",
+      "season": null,
+      "pairing": null,
+      "sources": {
+        "nameSignTerritory": "cheese-territories.md",
+        "milk": "https://www.inao.gouv.fr/produit/maconnais-7110",
+        "silhouette": "https://www.inao.gouv.fr/produit/maconnais-7110"
+      },
+      "pendingFields": [
+        "tastingPlace",
+        "season",
+        "pairing"
+      ],
+      "fieldStatus": {
+        "name": "verified",
+        "sign": "verified",
+        "territory": "verified",
+        "milk": "verified",
+        "tastingPlace": "empty",
+        "silhouette": "verified",
+        "season": "empty",
+        "pairing": "empty"
+      }
+    },
+    {
+      "id": "munster",
+      "name": "Munster",
+      "sign": "AOP",
+      "territory": "Vosges",
+      "territoryId": "vosges",
+      "milk": "vache",
+      "tastingPlace": null,
+      "silhouette": "cylindre plat ou épais",
+      "season": null,
+      "pairing": null,
+      "sources": {
+        "nameSignTerritory": "cheese-territories.md",
+        "milk": "cahier des charges Munster ou Munster-Géromé, BO Agri / INAO",
+        "silhouette": "cahier des charges Munster ou Munster-Géromé, BO Agri / INAO"
+      },
+      "pendingFields": [
+        "tastingPlace",
+        "season",
+        "pairing"
+      ],
+      "fieldStatus": {
+        "name": "verified",
+        "sign": "verified",
+        "territory": "verified",
+        "milk": "verified",
+        "tastingPlace": "empty",
+        "silhouette": "verified",
+        "season": "empty",
+        "pairing": "empty"
+      }
+    },
+    {
+      "id": "comte",
+      "name": "Comté",
+      "sign": "AOP",
+      "territory": "Jura",
+      "territoryId": "jura",
+      "milk": "vache",
+      "tastingPlace": null,
+      "silhouette": "grande meule d’un poids moyen de 40 kg",
+      "season": null,
+      "pairing": null,
+      "sources": {
+        "nameSignTerritory": "cheese-territories.md",
+        "milk": "https://www.inao.gouv.fr/produit/comte-21935",
+        "silhouette": "https://www.inao.gouv.fr/produit/comte-21935"
+      },
+      "pendingFields": [
+        "tastingPlace",
+        "season",
+        "pairing"
+      ],
+      "fieldStatus": {
+        "name": "verified",
+        "sign": "verified",
+        "territory": "verified",
+        "milk": "verified",
+        "tastingPlace": "empty",
+        "silhouette": "verified",
+        "season": "empty",
+        "pairing": "empty"
+      }
+    },
+    {
+      "id": "morbier",
+      "name": "Morbier",
+      "sign": "AOP",
+      "territory": "Jura",
+      "territoryId": "jura",
+      "milk": "vache",
+      "tastingPlace": null,
+      "silhouette": "cylindre plat de 35 cm de diamètre et 7 cm de hauteur, raie noire horizontale",
+      "season": null,
+      "pairing": null,
+      "sources": {
+        "nameSignTerritory": "cheese-territories.md",
+        "milk": "https://www.inao.gouv.fr/produit/morbier-21936",
+        "silhouette": "https://www.inao.gouv.fr/produit/morbier-21936"
+      },
+      "pendingFields": [
+        "tastingPlace",
+        "season",
+        "pairing"
+      ],
+      "fieldStatus": {
+        "name": "verified",
+        "sign": "verified",
+        "territory": "verified",
+        "milk": "verified",
+        "tastingPlace": "empty",
+        "silhouette": "verified",
+        "season": "empty",
+        "pairing": "empty"
+      }
+    },
+    {
+      "id": "mont-d-or",
+      "name": "Mont d’Or",
+      "sign": "AOP",
+      "territory": "Jura",
+      "territoryId": "jura",
+      "milk": "vache",
+      "tastingPlace": null,
+      "silhouette": "cylindre plat cerclé d’une sangle d’épicéa, en boîte ronde",
+      "season": "fabrication du 15 août au 15 mars",
+      "pairing": null,
+      "sources": {
+        "nameSignTerritory": "cheese-territories.md",
+        "milk": "cahier des charges Mont d’Or, INAO",
+        "silhouette": "cahier des charges Mont d’Or, INAO ; fiche https://www.inao.gouv.fr/produit/mont-dor-ou-vacherin-du-haut-doubs-21970",
+        "season": "https://www.inao.gouv.fr/produit/mont-dor-ou-vacherin-du-haut-doubs-21970 ; cahier des charges Mont d’Or"
+      },
+      "pendingFields": [
+        "tastingPlace",
+        "pairing"
+      ],
+      "fieldStatus": {
+        "name": "verified",
+        "sign": "verified",
+        "territory": "verified",
+        "milk": "verified",
+        "tastingPlace": "empty",
+        "silhouette": "verified",
+        "season": "verified",
+        "pairing": "empty"
+      }
+    },
+    {
+      "id": "bleu-de-gex",
+      "name": "Bleu de Gex",
+      "sign": "AOP",
+      "territory": "Jura",
+      "territoryId": "jura",
+      "milk": "vache",
+      "tastingPlace": null,
+      "silhouette": "petite meule assez haute, mot Gex imprimé en creux",
+      "season": null,
+      "pairing": null,
+      "sources": {
+        "nameSignTerritory": "cheese-territories.md",
+        "milk": "https://www.inao.gouv.fr/produit/bleu-de-gex-haut-jura-ou-bleu-de-septmoncel-13171",
+        "silhouette": "https://www.inao.gouv.fr/produit/bleu-de-gex-haut-jura-ou-bleu-de-septmoncel-13171"
+      },
+      "pendingFields": [
+        "tastingPlace",
+        "season",
+        "pairing"
+      ],
+      "fieldStatus": {
+        "name": "verified",
+        "sign": "verified",
+        "territory": "verified",
+        "milk": "verified",
+        "tastingPlace": "empty",
+        "silhouette": "verified",
+        "season": "empty",
+        "pairing": "empty"
+      }
+    },
+    {
+      "id": "cancoillotte",
+      "name": "Cancoillotte",
+      "sign": "IGP",
+      "territory": "Jura",
+      "territoryId": "jura",
+      "milk": "vache",
+      "tastingPlace": null,
+      "silhouette": null,
+      "season": null,
+      "pairing": null,
+      "sources": {
+        "nameSignTerritory": "cheese-territories.md",
+        "milk": "https://www.inao.gouv.fr/produit/cancoillotte-16168"
+      },
+      "pendingFields": [
+        "tastingPlace",
+        "silhouette",
+        "season",
+        "pairing"
+      ],
+      "fieldStatus": {
+        "name": "verified",
+        "sign": "verified",
+        "territory": "verified",
+        "milk": "verified",
+        "tastingPlace": "empty",
+        "silhouette": "empty",
+        "season": "empty",
+        "pairing": "empty"
+      }
+    },
+    {
+      "id": "emmental-francais-est-central",
+      "name": "Emmental français Est-Central",
+      "sign": "IGP",
+      "territory": "Jura",
+      "territoryId": "jura",
+      "milk": "vache",
+      "tastingPlace": null,
+      "silhouette": "meule d’environ 80 kg",
+      "season": null,
+      "pairing": null,
+      "sources": {
+        "nameSignTerritory": "cheese-territories.md",
+        "milk": "https://www.inao.gouv.fr/produit/emmental-francais-est-central-16445",
+        "silhouette": "https://www.inao.gouv.fr/produit/emmental-francais-est-central-16445"
+      },
+      "pendingFields": [
+        "tastingPlace",
+        "season",
+        "pairing"
+      ],
+      "fieldStatus": {
+        "name": "verified",
+        "sign": "verified",
+        "territory": "verified",
+        "milk": "verified",
+        "tastingPlace": "empty",
+        "silhouette": "verified",
+        "season": "empty",
+        "pairing": "empty"
+      }
+    },
+    {
+      "id": "gruyere",
+      "name": "Gruyère",
+      "sign": "IGP",
+      "territory": "Jura",
+      "territoryId": "jura",
+      "milk": "vache",
+      "tastingPlace": null,
+      "silhouette": "grosse meule plate de 53 à 63 cm de diamètre, trous dans la pâte",
+      "season": null,
+      "pairing": null,
+      "sources": {
+        "nameSignTerritory": "cheese-territories.md",
+        "milk": "https://www.inao.gouv.fr/produit/gruyere-25093",
+        "silhouette": "https://www.inao.gouv.fr/produit/gruyere-25093"
+      },
+      "note": "IGP française, pas le fromage suisse",
+      "pendingFields": [
+        "tastingPlace",
+        "season",
+        "pairing"
+      ],
+      "fieldStatus": {
+        "name": "verified",
+        "sign": "verified",
+        "territory": "verified",
+        "milk": "verified",
+        "tastingPlace": "empty",
+        "silhouette": "verified",
+        "season": "empty",
+        "pairing": "empty"
+      }
+    },
+    {
+      "id": "abondance",
+      "name": "Abondance",
+      "sign": "AOP",
+      "territory": "Savoie",
+      "territoryId": "savoie",
+      "milk": "vache",
+      "tastingPlace": null,
+      "silhouette": "talon concave",
+      "season": null,
+      "pairing": null,
+      "sources": {
+        "nameSignTerritory": "cheese-territories.md",
+        "milk": "https://www.inao.gouv.fr/produit/abondance-17637",
+        "silhouette": "https://www.inao.gouv.fr/produit/abondance-17637"
+      },
+      "pendingFields": [
+        "tastingPlace",
+        "season",
+        "pairing"
+      ],
+      "fieldStatus": {
+        "name": "verified",
+        "sign": "verified",
+        "territory": "verified",
+        "milk": "verified",
+        "tastingPlace": "empty",
+        "silhouette": "verified",
+        "season": "empty",
+        "pairing": "empty"
+      }
+    },
+    {
+      "id": "beaufort",
+      "name": "Beaufort",
+      "sign": "AOP",
+      "territory": "Savoie",
+      "territoryId": "savoie",
+      "milk": "vache",
+      "tastingPlace": null,
+      "silhouette": "meule de 40 kg à talon concave",
+      "season": null,
+      "pairing": null,
+      "sources": {
+        "nameSignTerritory": "cheese-territories.md",
+        "milk": "https://www.inao.gouv.fr/produit/beaufort-22661",
+        "silhouette": "https://www.inao.gouv.fr/produit/beaufort-22661"
+      },
+      "pendingFields": [
+        "tastingPlace",
+        "season",
+        "pairing"
+      ],
+      "fieldStatus": {
+        "name": "verified",
+        "sign": "verified",
+        "territory": "verified",
+        "milk": "verified",
+        "tastingPlace": "empty",
+        "silhouette": "verified",
+        "season": "empty",
+        "pairing": "empty"
+      }
+    },
+    {
+      "id": "reblochon",
+      "name": "Reblochon",
+      "sign": "AOP",
+      "territory": "Savoie",
+      "territoryId": "savoie",
+      "milk": "vache",
+      "tastingPlace": null,
+      "silhouette": "cylindre plat légèrement détalonné",
+      "season": null,
+      "pairing": null,
+      "sources": {
+        "nameSignTerritory": "cheese-territories.md",
+        "milk": "https://www.inao.gouv.fr/produit/reblochon-ou-reblochon-de-savoie-16291",
+        "silhouette": "https://www.inao.gouv.fr/produit/reblochon-ou-reblochon-de-savoie-16291"
+      },
+      "pendingFields": [
+        "tastingPlace",
+        "season",
+        "pairing"
+      ],
+      "fieldStatus": {
+        "name": "verified",
+        "sign": "verified",
+        "territory": "verified",
+        "milk": "verified",
+        "tastingPlace": "empty",
+        "silhouette": "verified",
+        "season": "empty",
+        "pairing": "empty"
+      }
+    },
+    {
+      "id": "tome-des-bauges",
+      "name": "Tome des Bauges",
+      "sign": "AOP",
+      "territory": "Savoie",
+      "territoryId": "savoie",
+      "milk": "vache",
+      "tastingPlace": null,
+      "silhouette": "diamètre de 18 à 20 cm, hauteur de 3 à 5 cm",
+      "season": null,
+      "pairing": null,
+      "sources": {
+        "nameSignTerritory": "cheese-territories.md",
+        "milk": "https://www.inao.gouv.fr/produit/tome-des-bauges-7886",
+        "silhouette": "https://www.inao.gouv.fr/produit/tome-des-bauges-7886"
+      },
+      "pendingFields": [
+        "tastingPlace",
+        "season",
+        "pairing"
+      ],
+      "fieldStatus": {
+        "name": "verified",
+        "sign": "verified",
+        "territory": "verified",
+        "milk": "verified",
+        "tastingPlace": "empty",
+        "silhouette": "verified",
+        "season": "empty",
+        "pairing": "empty"
+      }
+    },
+    {
+      "id": "chevrotin",
+      "name": "Chevrotin",
+      "sign": "AOP",
+      "territory": "Savoie",
+      "territoryId": "savoie",
+      "milk": "chèvre",
+      "tastingPlace": null,
+      "silhouette": "cylindre plat",
+      "season": null,
+      "pairing": null,
+      "sources": {
+        "nameSignTerritory": "cheese-territories.md",
+        "milk": "https://www.inao.gouv.fr/produit/chevrotin-13476",
+        "silhouette": "https://www.inao.gouv.fr/produit/chevrotin-13476"
+      },
+      "pendingFields": [
+        "tastingPlace",
+        "season",
+        "pairing"
+      ],
+      "fieldStatus": {
+        "name": "verified",
+        "sign": "verified",
+        "territory": "verified",
+        "milk": "verified",
+        "tastingPlace": "empty",
+        "silhouette": "verified",
+        "season": "empty",
+        "pairing": "empty"
+      }
+    },
+    {
+      "id": "emmental-de-savoie",
+      "name": "Emmental de Savoie",
+      "sign": "IGP",
+      "territory": "Savoie",
+      "territoryId": "savoie",
+      "milk": "vache",
+      "tastingPlace": null,
+      "silhouette": "très grosse meule de plus de 60 kg",
+      "season": null,
+      "pairing": null,
+      "sources": {
+        "nameSignTerritory": "cheese-territories.md",
+        "milk": "https://www.inao.gouv.fr/produit/emmental-de-savoie-16329",
+        "silhouette": "https://www.inao.gouv.fr/produit/emmental-de-savoie-16329"
+      },
+      "pendingFields": [
+        "tastingPlace",
+        "season",
+        "pairing"
+      ],
+      "fieldStatus": {
+        "name": "verified",
+        "sign": "verified",
+        "territory": "verified",
+        "milk": "verified",
+        "tastingPlace": "empty",
+        "silhouette": "verified",
+        "season": "empty",
+        "pairing": "empty"
+      }
+    },
+    {
+      "id": "raclette-de-savoie",
+      "name": "Raclette de Savoie",
+      "sign": "IGP",
+      "territory": "Savoie",
+      "territoryId": "savoie",
+      "milk": "vache",
+      "tastingPlace": null,
+      "silhouette": null,
+      "season": null,
+      "pairing": null,
+      "sources": {
+        "nameSignTerritory": "cheese-territories.md",
+        "milk": "https://www.inao.gouv.fr/produit/raclette-de-savoie-24565"
+      },
+      "pendingFields": [
+        "tastingPlace",
+        "silhouette",
+        "season",
+        "pairing"
+      ],
+      "fieldStatus": {
+        "name": "verified",
+        "sign": "verified",
+        "territory": "verified",
+        "milk": "verified",
+        "tastingPlace": "empty",
+        "silhouette": "empty",
+        "season": "empty",
+        "pairing": "empty"
+      }
+    },
+    {
+      "id": "tomme-de-savoie",
+      "name": "Tomme de Savoie",
+      "sign": "IGP",
+      "territory": "Savoie",
+      "territoryId": "savoie",
+      "milk": "vache",
+      "tastingPlace": null,
+      "silhouette": null,
+      "season": null,
+      "pairing": null,
+      "sources": {
+        "nameSignTerritory": "cheese-territories.md",
+        "milk": "https://www.inao.gouv.fr/produit/tomme-de-savoie-16327"
+      },
+      "pendingFields": [
+        "tastingPlace",
+        "silhouette",
+        "season",
+        "pairing"
+      ],
+      "fieldStatus": {
+        "name": "verified",
+        "sign": "verified",
+        "territory": "verified",
+        "milk": "verified",
+        "tastingPlace": "empty",
+        "silhouette": "empty",
+        "season": "empty",
+        "pairing": "empty"
+      }
+    },
+    {
+      "id": "saint-marcellin",
+      "name": "Saint-Marcellin",
+      "sign": "IGP",
+      "territory": "Dauphiné",
+      "territoryId": "dauphine",
+      "milk": "vache",
+      "tastingPlace": null,
+      "silhouette": "palet rond de 6 à 8 cm de diamètre",
+      "season": null,
+      "pairing": null,
+      "sources": {
+        "nameSignTerritory": "cheese-territories.md",
+        "milk": "https://www.inao.gouv.fr/produit/saint-marcellin-17274",
+        "silhouette": "https://www.inao.gouv.fr/produit/saint-marcellin-17274"
+      },
+      "pendingFields": [
+        "tastingPlace",
+        "season",
+        "pairing"
+      ],
+      "fieldStatus": {
+        "name": "verified",
+        "sign": "verified",
+        "territory": "verified",
+        "milk": "verified",
+        "tastingPlace": "empty",
+        "silhouette": "verified",
+        "season": "empty",
+        "pairing": "empty"
+      }
+    },
+    {
+      "id": "bleu-du-vercors-sassenage",
+      "name": "Bleu du Vercors-Sassenage",
+      "sign": "AOP",
+      "territory": "Dauphiné",
+      "territoryId": "dauphine",
+      "milk": "vache",
+      "tastingPlace": null,
+      "silhouette": null,
+      "season": null,
+      "pairing": null,
+      "sources": {
+        "nameSignTerritory": "cheese-territories.md",
+        "milk": "https://www.inao.gouv.fr/produit/bleu-du-vercors-sassenage-24380"
+      },
+      "pendingFields": [
+        "tastingPlace",
+        "silhouette",
+        "season",
+        "pairing"
+      ],
+      "fieldStatus": {
+        "name": "verified",
+        "sign": "verified",
+        "territory": "verified",
+        "milk": "verified",
+        "tastingPlace": "empty",
+        "silhouette": "empty",
+        "season": "empty",
+        "pairing": "empty"
+      }
+    },
+    {
+      "id": "picodon",
+      "name": "Picodon",
+      "sign": "AOP",
+      "territory": "Dauphiné",
+      "territoryId": "dauphine",
+      "milk": "chèvre",
+      "tastingPlace": null,
+      "silhouette": "petit palet à bords arrondis",
+      "season": null,
+      "pairing": null,
+      "sources": {
+        "nameSignTerritory": "cheese-territories.md",
+        "milk": "https://www.inao.gouv.fr/produit/picodon-4229",
+        "silhouette": "https://www.inao.gouv.fr/produit/picodon-4229"
+      },
+      "pendingFields": [
+        "tastingPlace",
+        "season",
+        "pairing"
+      ],
+      "fieldStatus": {
+        "name": "verified",
+        "sign": "verified",
+        "territory": "verified",
+        "milk": "verified",
+        "tastingPlace": "empty",
+        "silhouette": "verified",
+        "season": "empty",
+        "pairing": "empty"
+      }
+    },
+    {
+      "id": "rigotte-de-condrieu",
+      "name": "Rigotte de Condrieu",
+      "sign": "AOP",
+      "territory": "Lyonnais",
+      "territoryId": "lyonnais",
+      "milk": "chèvre",
+      "tastingPlace": null,
+      "silhouette": "petit palet circulaire de 4,2 à 5 cm de diamètre",
+      "season": null,
+      "pairing": null,
+      "sources": {
+        "nameSignTerritory": "cheese-territories.md",
+        "milk": "https://www.inao.gouv.fr/produit/rigotte-de-condrieu-16969",
+        "silhouette": "https://www.inao.gouv.fr/produit/rigotte-de-condrieu-16969"
+      },
+      "pendingFields": [
+        "tastingPlace",
+        "season",
+        "pairing"
+      ],
+      "fieldStatus": {
+        "name": "verified",
+        "sign": "verified",
+        "territory": "verified",
+        "milk": "verified",
+        "tastingPlace": "empty",
+        "silhouette": "verified",
+        "season": "empty",
+        "pairing": "empty"
+      }
+    },
+    {
+      "id": "fourme-de-montbrison",
+      "name": "Fourme de Montbrison",
+      "sign": "AOP",
+      "territory": "Lyonnais",
+      "territoryId": "lyonnais",
+      "milk": "vache",
+      "tastingPlace": null,
+      "silhouette": null,
+      "season": null,
+      "pairing": null,
+      "sources": {
+        "nameSignTerritory": "cheese-territories.md",
+        "milk": "https://www.inao.gouv.fr/produit/fourme-de-montbrison-22287"
+      },
+      "pendingFields": [
+        "tastingPlace",
+        "silhouette",
+        "season",
+        "pairing"
+      ],
+      "fieldStatus": {
+        "name": "verified",
+        "sign": "verified",
+        "territory": "verified",
+        "milk": "verified",
+        "tastingPlace": "empty",
+        "silhouette": "empty",
+        "season": "empty",
+        "pairing": "empty"
+      }
+    },
+    {
+      "id": "cantal",
+      "name": "Cantal",
+      "sign": "AOP",
+      "territory": "Auvergne",
+      "territoryId": "auvergne",
+      "milk": "vache",
+      "tastingPlace": null,
+      "silhouette": null,
+      "season": null,
+      "pairing": null,
+      "sources": {
+        "nameSignTerritory": "cheese-territories.md",
+        "milk": "https://www.inao.gouv.fr/produit/cantal-ou-fourme-de-cantal-15010"
+      },
+      "pendingFields": [
+        "tastingPlace",
+        "silhouette",
+        "season",
+        "pairing"
+      ],
+      "fieldStatus": {
+        "name": "verified",
+        "sign": "verified",
+        "territory": "verified",
+        "milk": "verified",
+        "tastingPlace": "empty",
+        "silhouette": "empty",
+        "season": "empty",
+        "pairing": "empty"
+      }
+    },
+    {
+      "id": "salers",
+      "name": "Salers",
+      "sign": "AOP",
+      "territory": "Auvergne",
+      "territoryId": "auvergne",
+      "milk": "vache",
+      "tastingPlace": null,
+      "silhouette": null,
+      "season": "fabrication du 15 avril au 15 novembre, pendant que les vaches pâturent",
+      "pairing": null,
+      "sources": {
+        "nameSignTerritory": "cheese-territories.md",
+        "milk": "https://www.inao.gouv.fr/produit/salers-16449",
+        "season": "https://www.inao.gouv.fr/produit/salers-16449"
+      },
+      "pendingFields": [
+        "tastingPlace",
+        "silhouette",
+        "pairing"
+      ],
+      "fieldStatus": {
+        "name": "verified",
+        "sign": "verified",
+        "territory": "verified",
+        "milk": "verified",
+        "tastingPlace": "empty",
+        "silhouette": "empty",
+        "season": "verified",
+        "pairing": "empty"
+      }
+    },
+    {
+      "id": "saint-nectaire",
+      "name": "Saint-Nectaire",
+      "sign": "AOP",
+      "territory": "Auvergne",
+      "territoryId": "auvergne",
+      "milk": "vache",
+      "tastingPlace": null,
+      "silhouette": null,
+      "season": null,
+      "pairing": null,
+      "sources": {
+        "nameSignTerritory": "cheese-territories.md",
+        "milk": "https://www.inao.gouv.fr/produit/saint-nectaire-24296"
+      },
+      "pendingFields": [
+        "tastingPlace",
+        "silhouette",
+        "season",
+        "pairing"
+      ],
+      "fieldStatus": {
+        "name": "verified",
+        "sign": "verified",
+        "territory": "verified",
+        "milk": "verified",
+        "tastingPlace": "empty",
+        "silhouette": "empty",
+        "season": "empty",
+        "pairing": "empty"
+      }
+    },
+    {
+      "id": "bleu-d-auvergne",
+      "name": "Bleu d’Auvergne",
+      "sign": "AOP",
+      "territory": "Auvergne",
+      "territoryId": "auvergne",
+      "milk": "vache",
+      "tastingPlace": null,
+      "silhouette": "forme cylindrique",
+      "season": null,
+      "pairing": null,
+      "sources": {
+        "nameSignTerritory": "cheese-territories.md",
+        "milk": "https://www.inao.gouv.fr/produit/bleu-dauvergne-4562",
+        "silhouette": "https://www.inao.gouv.fr/produit/bleu-dauvergne-4562"
+      },
+      "pendingFields": [
+        "tastingPlace",
+        "season",
+        "pairing"
+      ],
+      "fieldStatus": {
+        "name": "verified",
+        "sign": "verified",
+        "territory": "verified",
+        "milk": "verified",
+        "tastingPlace": "empty",
+        "silhouette": "verified",
+        "season": "empty",
+        "pairing": "empty"
+      }
+    },
+    {
+      "id": "fourme-d-ambert",
+      "name": "Fourme d’Ambert",
+      "sign": "AOP",
+      "territory": "Auvergne",
+      "territoryId": "auvergne",
+      "milk": null,
+      "tastingPlace": null,
+      "silhouette": "cylindre",
+      "season": null,
+      "pairing": null,
+      "sources": {
+        "nameSignTerritory": "cheese-territories.md",
+        "silhouette": "https://www.inao.gouv.fr/produit/fourme-dambert-13163"
+      },
+      "pendingFields": [
+        "milk",
+        "tastingPlace",
+        "season",
+        "pairing"
+      ],
+      "fieldStatus": {
+        "name": "verified",
+        "sign": "verified",
+        "territory": "verified",
+        "milk": "empty",
+        "tastingPlace": "empty",
+        "silhouette": "verified",
+        "season": "empty",
+        "pairing": "empty"
+      }
+    },
+    {
+      "id": "laguiole",
+      "name": "Laguiole",
+      "sign": "AOP",
+      "territory": "Aubrac",
+      "territoryId": "aubrac",
+      "milk": "vache",
+      "tastingPlace": null,
+      "silhouette": null,
+      "season": null,
+      "pairing": null,
+      "sources": {
+        "nameSignTerritory": "cheese-territories.md",
+        "milk": "https://www.inao.gouv.fr/produit/laguiole-16326"
+      },
+      "pendingFields": [
+        "tastingPlace",
+        "silhouette",
+        "season",
+        "pairing"
+      ],
+      "fieldStatus": {
+        "name": "verified",
+        "sign": "verified",
+        "territory": "verified",
+        "milk": "verified",
+        "tastingPlace": "empty",
+        "silhouette": "empty",
+        "season": "empty",
+        "pairing": "empty"
+      }
+    },
+    {
+      "id": "tome-fraiche-de-l-aubrac",
+      "name": "Tome fraîche de l’Aubrac",
+      "sign": "IGP",
+      "territory": "Aubrac",
+      "territoryId": "aubrac",
+      "milk": "vache",
+      "tastingPlace": null,
+      "silhouette": null,
+      "season": null,
+      "pairing": null,
+      "sources": {
+        "nameSignTerritory": "cheese-territories.md",
+        "milk": "https://www.inao.gouv.fr/produit/tome-fraiche-de-laubrac-17966"
+      },
+      "pendingFields": [
+        "tastingPlace",
+        "silhouette",
+        "season",
+        "pairing"
+      ],
+      "fieldStatus": {
+        "name": "verified",
+        "sign": "verified",
+        "territory": "verified",
+        "milk": "verified",
+        "tastingPlace": "empty",
+        "silhouette": "empty",
+        "season": "empty",
+        "pairing": "empty"
+      }
+    },
+    {
+      "id": "roquefort",
+      "name": "Roquefort",
+      "sign": "AOP",
+      "territory": "Causses",
+      "territoryId": "causses",
+      "milk": "brebis",
+      "tastingPlace": null,
+      "silhouette": null,
+      "season": null,
+      "pairing": null,
+      "sources": {
+        "nameSignTerritory": "cheese-territories.md",
+        "milk": "https://www.inao.gouv.fr/produit/roquefort-24302"
+      },
+      "pendingFields": [
+        "tastingPlace",
+        "silhouette",
+        "season",
+        "pairing"
+      ],
+      "fieldStatus": {
+        "name": "verified",
+        "sign": "verified",
+        "territory": "verified",
+        "milk": "verified",
+        "tastingPlace": "empty",
+        "silhouette": "empty",
+        "season": "empty",
+        "pairing": "empty"
+      }
+    },
+    {
+      "id": "bleu-des-causses",
+      "name": "Bleu des Causses",
+      "sign": "AOP",
+      "territory": "Causses",
+      "territoryId": "causses",
+      "milk": "vache",
+      "tastingPlace": null,
+      "silhouette": null,
+      "season": null,
+      "pairing": null,
+      "sources": {
+        "nameSignTerritory": "cheese-territories.md",
+        "milk": "https://www.inao.gouv.fr/produit/bleu-des-causses-14230"
+      },
+      "pendingFields": [
+        "tastingPlace",
+        "silhouette",
+        "season",
+        "pairing"
+      ],
+      "fieldStatus": {
+        "name": "verified",
+        "sign": "verified",
+        "territory": "verified",
+        "milk": "verified",
+        "tastingPlace": "empty",
+        "silhouette": "empty",
+        "season": "empty",
+        "pairing": "empty"
+      }
+    },
+    {
+      "id": "perail",
+      "name": "Pérail",
+      "sign": "IGP",
+      "territory": "Causses",
+      "territoryId": "causses",
+      "milk": "brebis",
+      "tastingPlace": null,
+      "silhouette": null,
+      "season": "toute l’année",
+      "pairing": null,
+      "sources": {
+        "nameSignTerritory": "cheese-territories.md",
+        "milk": "https://www.inao.gouv.fr/produit/perail-4194",
+        "season": "https://www.inao.gouv.fr/produit/perail-4194"
+      },
+      "pendingFields": [
+        "tastingPlace",
+        "silhouette",
+        "pairing"
+      ],
+      "fieldStatus": {
+        "name": "verified",
+        "sign": "verified",
+        "territory": "verified",
+        "milk": "verified",
+        "tastingPlace": "empty",
+        "silhouette": "empty",
+        "season": "verified",
+        "pairing": "empty"
+      }
+    },
+    {
+      "id": "rocamadour",
+      "name": "Rocamadour",
+      "sign": "AOP",
+      "territory": "Causses",
+      "territoryId": "causses",
+      "milk": "chèvre",
+      "tastingPlace": null,
+      "silhouette": "forme ronde",
+      "season": null,
+      "pairing": null,
+      "sources": {
+        "nameSignTerritory": "cheese-territories.md",
+        "milk": "https://www.inao.gouv.fr/produit/rocamadour-25341",
+        "silhouette": "https://www.inao.gouv.fr/produit/rocamadour-25341"
+      },
+      "pendingFields": [
+        "tastingPlace",
+        "season",
+        "pairing"
+      ],
+      "fieldStatus": {
+        "name": "verified",
+        "sign": "verified",
+        "territory": "verified",
+        "milk": "verified",
+        "tastingPlace": "empty",
+        "silhouette": "verified",
+        "season": "empty",
+        "pairing": "empty"
+      }
+    },
+    {
+      "id": "pelardon",
+      "name": "Pélardon",
+      "sign": "AOP",
+      "territory": "Cévennes",
+      "territoryId": "cevennes",
+      "milk": "chèvre",
+      "tastingPlace": null,
+      "silhouette": "forme cylindrique à bords arrondis",
+      "season": null,
+      "pairing": null,
+      "sources": {
+        "nameSignTerritory": "cheese-territories.md",
+        "milk": "https://www.inao.gouv.fr/produit/pelardon-4532",
+        "silhouette": "https://www.inao.gouv.fr/produit/pelardon-4532"
+      },
+      "pendingFields": [
+        "tastingPlace",
+        "season",
+        "pairing"
+      ],
+      "fieldStatus": {
+        "name": "verified",
+        "sign": "verified",
+        "territory": "verified",
+        "milk": "verified",
+        "tastingPlace": "empty",
+        "silhouette": "verified",
+        "season": "empty",
+        "pairing": "empty"
+      }
+    },
+    {
+      "id": "ossau-iraty",
+      "name": "Ossau-Iraty",
+      "sign": "AOP",
+      "territory": "Pyrénées",
+      "territoryId": "pyrenees",
+      "milk": "brebis",
+      "tastingPlace": null,
+      "silhouette": null,
+      "season": null,
+      "pairing": null,
+      "sources": {
+        "nameSignTerritory": "cheese-territories.md",
+        "milk": "https://www.inao.gouv.fr/produit/ossau-iraty-13705"
+      },
+      "pendingFields": [
+        "tastingPlace",
+        "silhouette",
+        "season",
+        "pairing"
+      ],
+      "fieldStatus": {
+        "name": "verified",
+        "sign": "verified",
+        "territory": "verified",
+        "milk": "verified",
+        "tastingPlace": "empty",
+        "silhouette": "empty",
+        "season": "empty",
+        "pairing": "empty"
+      }
+    },
+    {
+      "id": "tomme-des-pyrenees",
+      "name": "Tomme des Pyrénées",
+      "sign": "IGP",
+      "territory": "Pyrénées",
+      "territoryId": "pyrenees",
+      "milk": "mixte",
+      "tastingPlace": null,
+      "silhouette": null,
+      "season": null,
+      "pairing": null,
+      "sources": {
+        "nameSignTerritory": "cheese-territories.md",
+        "milk": "https://www.inao.gouv.fr/produit/tomme-des-pyrenees-16345"
+      },
+      "milkNote": "lait de vache, de brebis, de chèvre, ou mélange ; le lait de brebis uniquement en mélange",
+      "pendingFields": [
+        "tastingPlace",
+        "silhouette",
+        "season",
+        "pairing"
+      ],
+      "fieldStatus": {
+        "name": "verified",
+        "sign": "verified",
+        "territory": "verified",
+        "milk": "verified",
+        "tastingPlace": "empty",
+        "silhouette": "empty",
+        "season": "empty",
+        "pairing": "empty"
+      }
+    },
+    {
+      "id": "banon",
+      "name": "Banon",
+      "sign": "AOP",
+      "territory": "Provence",
+      "territoryId": "provence",
+      "milk": "chèvre",
+      "tastingPlace": null,
+      "silhouette": "fromage affiné dans des feuilles de châtaignier liées par un brin de raphia",
+      "season": null,
+      "pairing": null,
+      "sources": {
+        "nameSignTerritory": "cheese-territories.md",
+        "milk": "https://www.inao.gouv.fr/produit/banon-15965",
+        "silhouette": "https://www.inao.gouv.fr/produit/banon-15965"
+      },
+      "pendingFields": [
+        "tastingPlace",
+        "season",
+        "pairing"
+      ],
+      "fieldStatus": {
+        "name": "verified",
+        "sign": "verified",
+        "territory": "verified",
+        "milk": "verified",
+        "tastingPlace": "empty",
+        "silhouette": "verified",
+        "season": "empty",
+        "pairing": "empty"
+      }
+    },
+    {
+      "id": "brousse-du-rove",
+      "name": "Brousse du Rove",
+      "sign": "AOP",
+      "territory": "Provence",
+      "territoryId": "provence",
+      "milk": "chèvre",
+      "tastingPlace": null,
+      "silhouette": "cornet, moule conique tronqué",
+      "season": null,
+      "pairing": null,
+      "sources": {
+        "nameSignTerritory": "cheese-territories.md",
+        "milk": "cahier des charges Brousse du Rove, BO Agri n°24-2018 / INAO",
+        "silhouette": "cahier des charges Brousse du Rove, BO Agri n°24-2018 / INAO"
+      },
+      "pendingFields": [
+        "tastingPlace",
+        "season",
+        "pairing"
+      ],
+      "fieldStatus": {
+        "name": "verified",
+        "sign": "verified",
+        "territory": "verified",
+        "milk": "verified",
+        "tastingPlace": "empty",
+        "silhouette": "verified",
+        "season": "empty",
+        "pairing": "empty"
+      }
+    },
+    {
+      "id": "brocciu",
+      "name": "Brocciu",
+      "sign": "AOP",
+      "territory": "Corse",
+      "territoryId": "corse",
+      "milk": "mixte",
+      "tastingPlace": null,
+      "silhouette": null,
+      "season": null,
+      "pairing": null,
+      "sources": {
+        "nameSignTerritory": "cheese-territories.md",
+        "milk": "https://www.inao.gouv.fr/produit/brocciu-25758"
+      },
+      "milkNote": "lactosérum et lait cru de brebis et/ou de chèvre de race corse",
+      "pendingFields": [
+        "tastingPlace",
+        "silhouette",
+        "season",
+        "pairing"
+      ],
+      "fieldStatus": {
+        "name": "verified",
+        "sign": "verified",
+        "territory": "verified",
+        "milk": "verified",
+        "tastingPlace": "empty",
+        "silhouette": "empty",
+        "season": "empty",
+        "pairing": "empty"
+      }
+    },
+    {
+      "id": "crottin-de-chavignol",
+      "name": "Crottin de Chavignol",
+      "sign": "AOP",
+      "territory": "Berry",
+      "territoryId": "berry",
+      "milk": "chèvre",
+      "tastingPlace": null,
+      "silhouette": "petit cylindre plat très légèrement bombé",
+      "season": null,
+      "pairing": null,
+      "sources": {
+        "nameSignTerritory": "cheese-territories.md",
+        "milk": "https://www.inao.gouv.fr/produit/chavignol-16448",
+        "silhouette": "https://www.inao.gouv.fr/produit/chavignol-16448"
+      },
+      "pendingFields": [
+        "tastingPlace",
+        "season",
+        "pairing"
+      ],
+      "fieldStatus": {
+        "name": "verified",
+        "sign": "verified",
+        "territory": "verified",
+        "milk": "verified",
+        "tastingPlace": "empty",
+        "silhouette": "verified",
+        "season": "empty",
+        "pairing": "empty"
+      }
+    },
+    {
+      "id": "valencay",
+      "name": "Valençay",
+      "sign": "AOP",
+      "territory": "Berry",
+      "territoryId": "berry",
+      "milk": "chèvre",
+      "tastingPlace": null,
+      "silhouette": "pyramide tronquée, croûte cendrée",
+      "season": null,
+      "pairing": null,
+      "sources": {
+        "nameSignTerritory": "cheese-territories.md",
+        "milk": "https://www.inao.gouv.fr/produit/valencay-13170",
+        "silhouette": "https://www.inao.gouv.fr/produit/valencay-13170"
+      },
+      "pendingFields": [
+        "tastingPlace",
+        "season",
+        "pairing"
+      ],
+      "fieldStatus": {
+        "name": "verified",
+        "sign": "verified",
+        "territory": "verified",
+        "milk": "verified",
+        "tastingPlace": "empty",
+        "silhouette": "verified",
+        "season": "empty",
+        "pairing": "empty"
+      }
+    },
+    {
+      "id": "pouligny-saint-pierre",
+      "name": "Pouligny-Saint-Pierre",
+      "sign": "AOP",
+      "territory": "Berry",
+      "territoryId": "berry",
+      "milk": "chèvre",
+      "tastingPlace": null,
+      "silhouette": "pyramide, couverture blanc-ivoire",
+      "season": null,
+      "pairing": null,
+      "sources": {
+        "nameSignTerritory": "cheese-territories.md",
+        "milk": "https://www.inao.gouv.fr/produit/pouligny-saint-pierre-4583",
+        "silhouette": "https://www.inao.gouv.fr/produit/pouligny-saint-pierre-4583"
+      },
+      "pendingFields": [
+        "tastingPlace",
+        "season",
+        "pairing"
+      ],
+      "fieldStatus": {
+        "name": "verified",
+        "sign": "verified",
+        "territory": "verified",
+        "milk": "verified",
+        "tastingPlace": "empty",
+        "silhouette": "verified",
+        "season": "empty",
+        "pairing": "empty"
+      }
+    },
+    {
+      "id": "selles-sur-cher",
+      "name": "Selles-sur-Cher",
+      "sign": "AOP",
+      "territory": "Berry",
+      "territoryId": "berry",
+      "milk": "chèvre",
+      "tastingPlace": null,
+      "silhouette": "disque à bords biseautés légèrement tronconique, 9 cm de diamètre, croûte cendrée",
+      "season": null,
+      "pairing": null,
+      "sources": {
+        "nameSignTerritory": "cheese-territories.md",
+        "milk": "https://www.inao.gouv.fr/produit/selles-sur-cher-13168",
+        "silhouette": "https://www.inao.gouv.fr/produit/selles-sur-cher-13168"
+      },
+      "pendingFields": [
+        "tastingPlace",
+        "season",
+        "pairing"
+      ],
+      "fieldStatus": {
+        "name": "verified",
+        "sign": "verified",
+        "territory": "verified",
+        "milk": "verified",
+        "tastingPlace": "empty",
+        "silhouette": "verified",
+        "season": "empty",
+        "pairing": "empty"
+      }
+    },
+    {
+      "id": "sainte-maure-de-touraine",
+      "name": "Sainte-Maure de Touraine",
+      "sign": "AOP",
+      "territory": "Touraine",
+      "territoryId": "touraine",
+      "milk": "chèvre",
+      "tastingPlace": null,
+      "silhouette": "forme tronconique, paille de céréale au centre, croûte cendrée",
+      "season": null,
+      "pairing": null,
+      "sources": {
+        "nameSignTerritory": "cheese-territories.md",
+        "milk": "https://www.inao.gouv.fr/produit/sainte-maure-de-touraine-16988",
+        "silhouette": "https://www.inao.gouv.fr/produit/sainte-maure-de-touraine-16988"
+      },
+      "pendingFields": [
+        "tastingPlace",
+        "season",
+        "pairing"
+      ],
+      "fieldStatus": {
+        "name": "verified",
+        "sign": "verified",
+        "territory": "verified",
+        "milk": "verified",
+        "tastingPlace": "empty",
+        "silhouette": "verified",
+        "season": "empty",
+        "pairing": "empty"
+      }
+    },
+    {
+      "id": "chabichou-du-poitou",
+      "name": "Chabichou du Poitou",
+      "sign": "AOP",
+      "territory": "Poitou",
+      "territoryId": "poitou",
+      "milk": "chèvre",
+      "tastingPlace": null,
+      "silhouette": "forme tronconique",
+      "season": null,
+      "pairing": null,
+      "sources": {
+        "nameSignTerritory": "cheese-territories.md",
+        "milk": "https://www.inao.gouv.fr/produit/chabichou-du-poitou-16081",
+        "silhouette": "https://www.inao.gouv.fr/produit/chabichou-du-poitou-16081"
+      },
+      "pendingFields": [
+        "tastingPlace",
+        "season",
+        "pairing"
+      ],
+      "fieldStatus": {
+        "name": "verified",
+        "sign": "verified",
+        "territory": "verified",
+        "milk": "verified",
+        "tastingPlace": "empty",
+        "silhouette": "verified",
+        "season": "empty",
+        "pairing": "empty"
+      }
+    }
+  ]
+}
