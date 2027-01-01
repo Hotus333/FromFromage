@@ -39,7 +39,9 @@ Un fromage nommé compte pour une découverte. Les stades d’affinage sont des 
 
 Le joueur voit d’abord la carte de France. Il choisit une région, puis entre dans le diorama 3D de cette région. On ne marche pas dans un monde continu.
 
-Les régions de jeu sont des territoires fromagers : Normandie, Jura, Savoie, Auvergne, pays de Loire, et les autres territoires nécessaires pour couvrir les 58 fromages. Ce ne sont pas les régions administratives.
+Les régions de jeu sont des territoires fromagers. Ce ne sont pas les régions administratives.
+
+La liste est tranchée : 19 territoires, 58 fromages, chaque fromage dans un seul territoire. Les territoires sont : Normandie, Thiérache, Brie, Bourgogne, Vosges, Jura, Savoie, Dauphiné, Lyonnais, Auvergne, Aubrac, Causses, Cévennes, Pyrénées, Provence, Corse, Berry, Touraine, Poitou. Le rattachement complet de chaque fromage est dans `cheese-territories.md`.
 
 ### Fin
 
@@ -61,6 +63,10 @@ Total : 58 fromages. Ce choix remplace l’idée de 100 à 120 fromages principa
 Sources de référence : chiffres clés CNAOL / INAO 2025, publiés en septembre 2026. La liste nominative sera recopiée depuis le registre INAO dans `data/cheeses.json`, fromage par fromage, sans reconstruction de mémoire.
 
 Les IGP retenus d’après cette source sont : Brillat-Savarin, Cancoillotte, Emmental de Savoie, Emmental français Est-Central, Gruyère, Raclette de Savoie, Saint-Marcellin, Soumaintrain, Tomme de Savoie, Tomme des Pyrénées, Tome fraîche de l’Aubrac, Pérail.
+
+Le Gruyère du catalogue est l’IGP française, pas le fromage suisse.
+
+Le Mothais sur feuille reste hors du catalogue des 58.
 
 Le Berry reste un exemple de profondeur de dégustation : Crottin de Chavignol, Valençay, Pouligny-Saint-Pierre. Levroux n’est pas une AOP séparée. Selles-sur-Cher et Sainte-Maure de Touraine entrent dans le catalogue national, puisqu’ils sont AOP.
 
@@ -98,11 +104,10 @@ Deux fromages qui se ressemblent doivent se distinguer sans texte quand leur for
 ## 4. Hypothèses à confirmer
 
 1. La carte de France est le hub. Chaque territoire a un lieu d’arrivée, un marché et un gîte.
-2. La liste exacte des territoires, et le rattachement de chaque fromage, sera fixée avec le registre INAO.
-3. La fatigue ferme les trajets longs jusqu’au lendemain. Le gîte remet la fatigue à zéro.
-4. Le serveur Node livre la PWA et le catalogue. Le téléphone fait le rendu, le carnet, les saisons et les règles des plateaux.
-5. Les règles de jeu sont en JavaScript sans dépendance au navigateur, pour pouvoir les lancer sous Node.
-6. Cible d’affichage : stable sur un téléphone milieu de gamme, une seule scène Three.js chargée à la fois.
+2. La fatigue ferme les trajets longs jusqu’au lendemain. Le gîte remet la fatigue à zéro.
+3. Le serveur Node livre la PWA et le catalogue. Le téléphone fait le rendu, le carnet, les saisons et les règles des plateaux.
+4. Les règles de jeu sont en JavaScript sans dépendance au navigateur, pour pouvoir les lancer sous Node.
+5. Cible d’affichage : stable sur un téléphone milieu de gamme, une seule scène Three.js chargée à la fois.
 
 ## 5. Architecture prévue
 
@@ -123,4 +128,4 @@ Le premier livrable de code, après validation de ce PRD : le serveur Node sert 
 
 ## 7. À trancher ensemble
 
-Le périmètre France, le catalogue AOP et IGP, la carte en deux temps, les territoires fromagers et la règle des plateaux sont tranchés. Restent les hypothèses de la section 4, dont la liste exacte des territoires.
+Le périmètre France, le catalogue AOP et IGP, la carte en deux temps, les territoires fromagers, la liste des 19 territoires et la règle des plateaux sont tranchés. Restent les hypothèses de la section 4.
